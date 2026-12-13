@@ -1,0 +1,83 @@
+import type {Metadata} from 'next';
+import type {ReactNode} from 'react';
+import {Mukta} from 'next/font/google';
+import {notFound} from 'next/navigation';
+import {hasLocale, NextIntlClientProvider} from 'next-intl';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {routing} from '@/i18n/routing';
+import {SiteHeader} from '@/components/SiteHeader';
+import {SiteFooter} from '@/components/SiteFooter';
+import {THEME_STORAGE_KEY} from '@/lib/theme';
+import '../globals.css';
+
+// One family covers Latin and Devanagari, so Hindi and Marathi share the Latin
+// metrics. The devanagari subset carries its own unicode-range, so English
+// visitors never download it.
+const mukta = Mukta({
+  subsets: ['latin', 'devanagari'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-mukta',
+  display: 'swap'
+});
+
+export const metadata: Metadata = {
+  title: 'MyHealPass'
+  // Descriptions, Open Graph and canonical URLs are milestone W7.
+};
+
+// Tells the static export which locales to build. Without this, only the
+// default locale is emitted.
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({locale}));
+}
+
+/**
+ * Applies the stored theme before the first paint. Without it a reader who
+ * chose dark sees a white flash on every page load, because the HTML is static
+ * and cannot know their choice.
+ */
+const noFlashTheme = `(function(){try{var t=localStorage.getItem(${JSON.stringify(
+  THEME_STORAGE_KEY
+)});if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}})();`;
+
+export default async function LocaleLayout({
+  children,
+  params
+}: {
+  children: ReactNode;
+  params: Promise<{locale: string}>;
+}) {
+  const {locale} = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  // Opts this subtree into static rendering for the given locale.
+  setRequestLocale(locale);
+
+  const t = await getTranslations('Nav');
+
+  return (
+    <html lang={locale} dir="ltr" className={mukta.variable}>
+      <head>
+        <script dangerouslySetInnerHTML={{__html: noFlashTheme}} />
+      </head>
+      <body className="flex min-h-dvh flex-col">
+        <NextIntlClientProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-on-primary"
+          >
+            {t('skipToContent')}
+          </a>
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

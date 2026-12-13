@@ -1,0 +1,3 @@
+# Cloudflare Pages: the bare domain has no page of its own, because every
+# route lives under a locale prefix. Send visitors to English.
+/  /en/  302

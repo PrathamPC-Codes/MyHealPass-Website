@@ -1,0 +1,26 @@
+{
+  "Meta": {
+    "localeName": "English"
+  },
+  "Nav": {
+    "home": "MyHealPass home",
+    "primary": "Main",
+    "languages": "Language",
+    "skipToContent": "Skip to content"
+  },
+  "Theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "Footer": {
+    "placeholder": "Placeholder footer text. The real description arrives in milestone W5.",
+    "languages": "Language",
+    "copyright": "© {year} MyHealPass"
+  },
+  "Setup": {
+    "badge": "Milestone W0–W2",
+    "heading": "The layout shell is in place",
+    "note": "Header, footer, language switcher and dark mode all work. The home page itself is milestone W3, and the words on it are milestone W5.",
+    "styleguideLink": "View the design system"
+  }
+}

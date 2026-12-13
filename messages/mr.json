@@ -1,0 +1,26 @@
+{
+  "Meta": {
+    "localeName": "मराठी"
+  },
+  "Nav": {
+    "home": "MyHealPass होम",
+    "primary": "मुख्य",
+    "languages": "भाषा",
+    "skipToContent": "मुख्य मजकुराकडे जा"
+  },
+  "Theme": {
+    "toDark": "डार्क मोडवर जा",
+    "toLight": "लाइट मोडवर जा"
+  },
+  "Footer": {
+    "placeholder": "प्लेसहोल्डर फूटर मजकूर. प्रत्यक्ष वर्णन टप्पा W5 मध्ये येईल.",
+    "languages": "भाषा",
+    "copyright": "© {year} MyHealPass"
+  },
+  "Setup": {
+    "badge": "टप्पा W0–W2",
+    "heading": "लेआउट रचना तयार आहे",
+    "note": "हेडर, फूटर, भाषा निवड आणि डार्क मोड काम करत आहेत. होम पेज हा टप्पा W3 आहे, आणि त्यावरील मजकूर टप्पा W5 आहे.",
+    "styleguideLink": "डिझाइन सिस्टम पहा"
+  }
+}
