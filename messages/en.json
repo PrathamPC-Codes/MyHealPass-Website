@@ -1,12 +1,19 @@
 {
-  "Meta": {
-    "localeName": "English"
+  "Meta": {"localeName": "English"},
+  "Notice": {
+    "text": "Preview build — every word on this site is placeholder text until milestone W5."
   },
   "Nav": {
     "home": "MyHealPass home",
     "primary": "Main",
     "languages": "Language",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "about": "About",
+    "faq": "Questions",
+    "contact": "Contact",
+    "privacy": "Privacy"
   },
   "Theme": {
     "toDark": "Switch to dark mode",
@@ -14,13 +21,100 @@
   },
   "Footer": {
     "placeholder": "Placeholder footer text. The real description arrives in milestone W5.",
+    "pages": "Pages",
     "languages": "Language",
     "copyright": "© {year} MyHealPass"
   },
+  "Home": {
+    "hero": {
+      "eyebrow": "Eyebrow label",
+      "heading": "A headline of about eight words belongs here",
+      "body": "A supporting paragraph of roughly thirty words sits in this position, written in plain language that a patient reading on a phone can follow without effort.",
+      "primary": "Primary action",
+      "secondary": "Secondary action",
+      "panelLabel": "Sample panel",
+      "rows": {
+        "a": {"title": "List item one", "body": "Secondary line of text"},
+        "b": {"title": "List item two", "body": "Secondary line of text"},
+        "c": {"title": "List item three", "body": "Secondary line of text"}
+      }
+    },
+    "features": {
+      "eyebrow": "Section label",
+      "title": "A section heading goes here",
+      "body": "One or two sentences of supporting text, roughly this length, sit underneath the section heading.",
+      "items": {
+        "a": {"title": "Feature one", "body": "Two short lines of placeholder text describing a single feature."},
+        "b": {"title": "Feature two", "body": "Two short lines of placeholder text describing a single feature."},
+        "c": {"title": "Feature three", "body": "Two short lines of placeholder text describing a single feature."}
+      }
+    },
+    "steps": {
+      "title": "Three steps go here",
+      "body": "A sentence introducing the steps sits here.",
+      "items": {
+        "a": {"title": "Step one", "body": "A short line describing what happens first."},
+        "b": {"title": "Step two", "body": "A short line describing what happens next."},
+        "c": {"title": "Step three", "body": "A short line describing what happens last."}
+      }
+    },
+    "stats": {
+      "title": "Numbers go here",
+      "body": "These stay as dashes until there are real figures to show. Inventing them would be worse than leaving them empty.",
+      "items": {
+        "a": {"label": "Metric label one", "value": "—"},
+        "b": {"label": "Metric label two", "value": "—"},
+        "c": {"label": "Metric label three", "value": "—"}
+      }
+    },
+    "cta": {
+      "heading": "A closing line goes here",
+      "body": "One sentence inviting the reader to do the next thing.",
+      "button": "Primary action"
+    }
+  },
+  "About": {
+    "title": "About",
+    "intro": "A one-sentence introduction to this page sits here.",
+    "p1": "A paragraph of roughly forty words belongs here. It would describe what MyHealPass is and who it is for, in plain language. The words are placeholder until milestone W5, when the real copy is written.",
+    "p2": "A second paragraph of similar length sits here, carrying the part of the story the first paragraph did not.",
+    "p3": "A third and shorter paragraph closes the page."
+  },
+  "Faq": {
+    "title": "Questions",
+    "intro": "Common questions and their answers will sit on this page.",
+    "items": {
+      "a": {"q": "First question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."},
+      "b": {"q": "Second question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."},
+      "c": {"q": "Third question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."},
+      "d": {"q": "Fourth question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."}
+    }
+  },
+  "Contact": {
+    "title": "Contact",
+    "intro": "How to reach MyHealPass will be set out on this page.",
+    "p1": "A short paragraph explaining which questions belong here and how quickly someone answers them.",
+    "pending": {
+      "title": "No contact details yet",
+      "body": "This page deliberately carries no address, phone number or form. Publishing an invented contact route for a health product would send real people nowhere. Real details arrive in milestone W5."
+    }
+  },
+  "Privacy": {
+    "title": "Privacy",
+    "status": {
+      "label": "Not a policy yet",
+      "heading": "This page is a placeholder, not a privacy policy.",
+      "body": "Nothing here is a promise about how data is handled. A health product's privacy notice carries legal weight, and a plausible-sounding draft would be worse than none, because people would rely on commitments nobody has made."
+    },
+    "needs": {
+      "intro": "A real policy has to be written and reviewed before launch. It needs to say, at least:",
+      "a": "What personal and health data is collected, and why.",
+      "b": "Where it is stored, for how long, and who can see it.",
+      "c": "Which third parties receive any of it.",
+      "d": "How someone asks for their data to be shown, corrected or deleted."
+    }
+  },
   "Setup": {
-    "badge": "Milestone W0–W2",
-    "heading": "The layout shell is in place",
-    "note": "Header, footer, language switcher and dark mode all work. The home page itself is milestone W3, and the words on it are milestone W5.",
     "styleguideLink": "View the design system"
   }
 }

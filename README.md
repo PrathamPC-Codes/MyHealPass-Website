@@ -5,9 +5,20 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0 (setup)**, **W1 (design system)** and **W2 (layout shell)** are
-complete. The pages carry placeholder text only — real copy arrives in
-milestone W5.
+Milestones **W0 (setup)**, **W1 (design system)**, **W2 (layout shell)**,
+**W3 (home page)** and **W4 (inner pages)** are complete. Every page carries
+placeholder text only — real copy arrives in milestone W5.
+
+Pages that exist today, in all three languages:
+
+| Route | What it is |
+| --- | --- |
+| `/<locale>/` | Home — hero, features, how it works, stats, closing call to action |
+| `/<locale>/about/` | About |
+| `/<locale>/faq/` | Questions, as `<details>` blocks that work without JavaScript |
+| `/<locale>/contact/` | Contact — deliberately carries no address, phone or form yet |
+| `/<locale>/privacy/` | A shell, **not** a policy. `noindex` until a real one is written |
+| `/<locale>/styleguide/` | Design-system reference for developers. `noindex` |
 
 ## Requirements
 
@@ -26,7 +37,8 @@ milestone W5.
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run check:messages` | Fail if the three translation files disagree |
 | `npm run check:contrast` | Fail if any colour pair drops below WCAG AA |
-| `npm run check` | All four of the above |
+| `npm run check:routes` | Fail if the build is missing a page (needs `out/`, so run it after `npm run build`) |
+| `npm run check` | Lint, typecheck and both colour/message checks |
 
 Note: `npm run dev` serves `/en/`, `/hi/` and `/mr/`, but the bare `/` returns
 404 there. The dev server does not serve `public/index.html` at the root the way
@@ -73,9 +85,10 @@ public/            Files copied verbatim into the build
 docs/              Notes, including changes requested from the app repo
 ```
 
-The header and footer read their links from `lib/nav.ts`, which is empty on
-purpose: the pages those links would point at are milestone W4, and a link to a
-page that does not exist is worse than no link.
+The header and footer read their links from `lib/nav.ts`. Because
+`trailingSlash` is on, `usePathname()` returns `/about/` while the hrefs are
+written `/about`, so both navigations compare them through `isCurrentPath()`
+in that same file rather than matching the strings raw.
 
 Dark mode follows the operating system until the reader presses the toggle,
 after which their choice is kept in `localStorage` and applied by a small
@@ -93,6 +106,20 @@ decision made in one place and a component written once works in both.
 
 `npm run check:contrast` verifies every text pair against WCAG AA and every
 control edge against 1.4.11, and fails the build if a change breaks one.
+
+`/<locale>/styleguide/` renders the whole system — colour ramps, type scale,
+buttons, cards — on one page, so a token change can be eyeballed in one place.
+It is `noindex` and is for developers, not visitors.
+
+## Placeholder content
+
+Until W5 brings real copy, the site states plainly that it is unfinished rather
+than inventing content:
+
+- `components/PlaceholderNotice.tsx` shows a bar on every page saying so.
+- Every statistic is an em dash, not a made-up number.
+- The contact page lists no address, phone number or form.
+- The privacy page says it is not yet a privacy policy and is `noindex`.
 
 ## Licensing
 

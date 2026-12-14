@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "check:messages": "node scripts/check-messages.mjs",
     "check:contrast": "node scripts/check-contrast.mjs brand/tokens.json",
-    "check": "npm run lint && npm run typecheck && npm run check:messages && npm run check:contrast"
+    "check": "npm run lint && npm run typecheck && npm run check:messages && npm run check:contrast",
+    "check:routes": "node scripts/check-routes.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

@@ -42,12 +42,5 @@ jobs:
       - name: Build static export
         run: npm run build
 
-      - name: Verify every locale was exported
-        run: |
-          for locale in en hi mr; do
-            if [ ! -f "out/$locale/index.html" ]; then
-              echo "Missing out/$locale/index.html"
-              exit 1
-            fi
-          done
-          echo "All locales exported."
+      - name: Verify every page exported in every language
+        run: npm run check:routes
