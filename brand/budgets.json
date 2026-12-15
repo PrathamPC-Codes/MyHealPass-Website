@@ -3,14 +3,65 @@
   "routes": {
     "": {
       "label": "home",
-      "limitKb": 200,
+      "limitKb": 210,
       "targetKb": 150,
-      "note": "194 KB of this is Next.js App Router and React 19 themselves (react-dom alone is 72 KB gzipped). Closing the gap to 150 means removing the last client components from the page - theme toggle, language switcher, mobile menu - which is milestone W12, not something careful code can do."
+      "note": "About 193 KB of this is Next.js App Router and React 19 themselves (react-dom alone is 72 KB gzipped); the hero adds the rest. GSAP and the 3D scene are not counted here because both load after the page is on screen. Closing the gap to the 150 KB target means removing the last client components - theme toggle, language switcher, mobile menu - which is milestone W12, not something careful code can do."
     },
-    "about": {"label": "about", "limitKb": 200, "targetKb": 150},
-    "faq": {"label": "faq", "limitKb": 200, "targetKb": 150},
-    "contact": {"label": "contact", "limitKb": 200, "targetKb": 150},
-    "privacy": {"label": "privacy", "limitKb": 200, "targetKb": 150}
+    "about": {
+      "label": "about",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "faq": {
+      "label": "faq",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "contact": {
+      "label": "contact",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "privacy": {
+      "label": "privacy",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "how-it-works": {
+      "label": "how it works",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "ai-report-summary": {
+      "label": "report summary",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "teleconsultation": {
+      "label": "consultations",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "roadmap": {
+      "label": "roadmap",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "for-doctors": {
+      "label": "for doctors",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "terms": {
+      "label": "terms",
+      "limitKb": 200,
+      "targetKb": 150
+    },
+    "medical-disclaimer": {
+      "label": "disclaimer",
+      "limitKb": 200,
+      "targetKb": 150
+    }
   },
   "lazy": {
     "largestChunkKb": 250,

@@ -5,20 +5,42 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0 (setup)**, **W1 (design system)**, **W2 (layout shell)**,
-**W3 (home page)** and **W4 (inner pages)** are complete. Every page carries
-placeholder text only — real copy arrives in milestone W5.
+Milestones **W0**–**W6** are complete: setup, design system, layout shell, home
+layout, inner pages, creative direction and real English content.
+
+English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
+Marathi deliberately carry the English text for now — translation is milestone
+W10 — and those pages say so at the top.
 
 Pages that exist today, in all three languages:
 
 | Route | What it is |
 | --- | --- |
-| `/<locale>/` | Home — hero, features, how it works, stats, closing call to action |
-| `/<locale>/about/` | About |
+| `/<locale>/` | Home — promise, what you can do, how to start, the limits, early access |
+| `/<locale>/how-it-works/` | The patient journey; Phase 1 stages solid, later ones dashed |
+| `/<locale>/ai-report-summary/` | Report summaries and questions, and what they will not do |
+| `/<locale>/teleconsultation/` | Booking, what to prepare, "a written opinion, not a prescription" |
+| `/<locale>/roadmap/` | Phases 1, 2 and 3, marked Now or Coming |
+| `/<locale>/for-doctors/` | Partnership invitation for specialists and NABH-accredited hospitals |
+| `/<locale>/about/` | The problem, who it is for, who is behind it |
 | `/<locale>/faq/` | Questions, as `<details>` blocks that work without JavaScript |
-| `/<locale>/contact/` | Contact — deliberately carries no address, phone or form yet |
-| `/<locale>/privacy/` | A shell, **not** a policy. `noindex` until a real one is written |
-| `/<locale>/styleguide/` | Design-system reference for developers. `noindex` |
+| `/<locale>/contact/` | Contact — no form and no phone number, by design |
+| `/<locale>/privacy/` | Draft. `noindex` |
+| `/<locale>/terms/` | Draft. `noindex` |
+| `/<locale>/medical-disclaimer/` | Draft. `noindex` |
+| `/<locale>/styleguide/` | Design-system and motion reference. `noindex` |
+| `/<locale>/styleguide/type/` | Display-font specimen, for choosing the headline face. `noindex` |
+
+### Waiting on a decision
+
+- **Two `[FILL IN]` placeholders are live on the site** — the company name on
+  About and the contact email on Contact and For doctors. They appear exactly
+  as written in `docs/PRODUCT_FACTS.md`, on purpose: the content rules say show
+  a visible placeholder rather than invent one.
+- **The headline face is not final.** Eczar is in use; Anek Devanagari is the
+  alternative. Compare them at `/en/styleguide/type/` and change
+  `brand/tokens.json` → `font.family.display` plus the import in
+  `app/[locale]/layout.tsx`.
 
 ## Requirements
 
@@ -37,7 +59,9 @@ Pages that exist today, in all three languages:
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run check:messages` | Fail if the three translation files disagree |
 | `npm run check:contrast` | Fail if any colour pair drops below WCAG AA |
-| `npm run check:routes` | Fail if the build is missing a page (needs `out/`, so run it after `npm run build`) |
+| `npm run check:routes` | Fail if the build is missing a page (needs `out/`) |
+| `npm run check:bundle` | Fail if a route's JavaScript goes over budget (needs `out/`) |
+| `npm run check:built` | Both of the above, after a build |
 | `npm run check` | Lint, typecheck and both colour/message checks |
 
 Note: `npm run dev` serves `/en/`, `/hi/` and `/mr/`, but the bare `/` returns
@@ -94,6 +118,44 @@ Dark mode follows the operating system until the reader presses the toggle,
 after which their choice is kept in `localStorage` and applied by a small
 inline script before the first paint, so there is no white flash.
 
+## Motion and 3D
+
+`gsap` (with ScrollTrigger, SplitText and DrawSVG) and `three` with
+`@react-three/fiber` do the moving parts. Both are free for commercial use —
+GSAP's plugins stopped being paid add-ons in 2025, and three and R3F are MIT.
+
+Durations and easings live in `brand/tokens.json` under `motion`, mirrored into
+`--duration-*` and `--ease-*`. Nothing may invent its own.
+
+Three rules the code holds to, each for a concrete reason:
+
+- **GSAP is imported inside effects, never at module scope.** It is 45 KB
+  gzipped with its plugins; importing it normally puts that in the first
+  payload, ahead of the text. Loading it afterwards keeps the home page at
+  ~199 KB instead of ~242 KB.
+- **The 3D hero never renders on the server and only loads on capable devices**
+  — WebGL present, no data saver, no reduced-motion preference, enough memory.
+  Everyone else gets `GlobeStatic`, the same composition in plain SVG, which is
+  in the HTML from the start. Rendering pauses off-screen and on a hidden tab.
+- **Devanagari is only ever split by word.** Splitting Hindi or Marathi per
+  character breaks conjuncts and detaches vowel signs.
+
+The cycling headline is `aria-hidden` with a fixed `sr-only` copy beside it, so
+a screen reader is never fed a headline that changes every few seconds.
+
+## Performance budgets
+
+`brand/budgets.json` holds them and `npm run check:bundle` enforces them.
+
+The brief's target is 150 KB of JavaScript before the 3D loads. The site is at
+about 199 KB on the home page, and roughly 193 KB of that is Next.js App Router
+and React 19 themselves — react-dom alone is 72 KB gzipped. The check therefore
+fails at 210 KB and prints the distance to 150 KB on every run, so the gap stays
+visible. Closing it means removing the remaining client components (theme
+toggle, language switcher, mobile menu), which is milestone W12.
+
+The lazily loaded 3D chunk is about 237 KB gzipped, inside its 250 KB budget.
+
 ## Design tokens
 
 `brand/tokens.json` is the only place brand values are defined. They are
@@ -130,4 +192,10 @@ licence only if you decide the code should be reusable.
 ## Deployment
 
 Not configured yet. Cloudflare Pages, driven by a GitHub Actions workflow, is
-milestone W8. Pushing to `main` will publish the live site once that exists.
+milestone W13. Pushing to `main` will publish the live site once that exists.
+
+## Source of truth
+
+`docs/PROJECT_BRIEF.md` and `docs/PRODUCT_FACTS.md`. Every factual statement on
+the site comes from one of them; if a fact is in neither, the page shows a
+visible placeholder rather than a guess.

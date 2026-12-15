@@ -40,5 +40,36 @@ for (const locale of locales.filter((l) => l !== reference)) {
   }
 }
 
+/**
+ * Translation progress. Mismatched keys fail the build; text still identical
+ * to English does not — Hindi and Marathi deliberately carry the English copy
+ * until milestone W10, with a notice on those pages saying so. Reporting the
+ * count keeps the remaining work visible instead of letting it look finished.
+ */
+const values = (locale) => {
+  const out = {};
+  const walk = (node, prefix) => {
+    for (const [key, value] of Object.entries(node)) {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (value && typeof value === 'object') walk(value, path);
+      else out[path] = value;
+    }
+  };
+  walk(read(locale), '');
+  return out;
+};
+
+const base = values(reference);
+for (const locale of locales.filter((l) => l !== reference)) {
+  const theirs = values(locale);
+  const same = Object.keys(base).filter((key) => theirs[key] === base[key]);
+  const done = Object.keys(base).length - same.length;
+  const pct = Math.round((done / Object.keys(base).length) * 100);
+  console.log(
+    `${locale}.json — ${done}/${Object.keys(base).length} strings translated (${pct}%), ` +
+      `${same.length} still showing English`
+  );
+}
+
 if (failed) process.exit(1);
 console.log(`All ${locales.length} catalogues agree.`);

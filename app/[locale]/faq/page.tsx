@@ -3,10 +3,20 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 
-export const metadata: Metadata = {title: 'Questions — MyHealPass'};
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{locale: string}>;
+}): Promise<Metadata> {
+  const {locale} = await params;
+  const t = await getTranslations({locale, namespace: 'Faq'});
+  return {title: `${t('title')} — MyHealPass`, description: t('intro')};
+}
 
-const questions = ['a', 'b', 'c', 'd'];
-
+/**
+ * Native <details>, so every answer is readable with JavaScript switched off
+ * and the browser's own find-in-page can reach closed answers.
+ */
 export default async function FaqPage({
   params
 }: {
@@ -16,35 +26,26 @@ export default async function FaqPage({
   setRequestLocale(locale);
   const t = await getTranslations('Faq');
 
+  const items = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+
   return (
     <>
       <PageHeader title={t('title')} intro={t('intro')} />
+
       <Container className="py-14 sm:py-20">
-        {/* Native disclosure elements: they work without JavaScript and are
-            already keyboard and screen-reader friendly. */}
-        <div className="max-w-prose divide-y divide-border rounded-lg border border-border">
-          {questions.map((key) => (
-            <details key={key} className="group p-5 open:bg-surface">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+        <div className="max-w-prose divide-y divide-border border-y border-border">
+          {items.map((key) => (
+            <details key={key} className="group py-5">
+              <summary className="flex cursor-pointer items-start justify-between gap-6 font-display text-lg font-semibold tracking-tight marker:content-['']">
                 {t(`items.${key}.q`)}
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-primary transition-transform duration-150 group-open:rotate-45"
-                >
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
+                  className="relative mt-2.5 h-[2px] w-4 shrink-0 bg-fg-muted before:absolute before:inset-0 before:bg-fg-muted before:transition-transform before:duration-[var(--duration-fast)] before:content-[''] group-open:before:rotate-0 before:rotate-90"
+                />
               </summary>
-              <p className="mt-3 text-fg-muted">{t(`items.${key}.a`)}</p>
+              <p className="mt-3 text-lg leading-relaxed text-fg-muted">
+                {t(`items.${key}.a`)}
+              </p>
             </details>
           ))}
         </div>

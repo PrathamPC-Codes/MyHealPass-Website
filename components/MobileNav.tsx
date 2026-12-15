@@ -20,7 +20,14 @@ export function MobileNav() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const items = [...mainNav, ...footerNav];
+  // The drawer carries every public page: the header's short list first, then
+  // the footer's groups flattened, with duplicates dropped.
+  const items = [
+    ...mainNav,
+    ...footerNav
+      .flatMap((column) => column.items)
+      .filter((item) => !mainNav.some((main) => main.href === item.href))
+  ];
 
   return (
     <div className="md:hidden">

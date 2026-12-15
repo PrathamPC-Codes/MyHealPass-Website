@@ -14,7 +14,38 @@ the date and, if known, the app version.
 
 ## Open
 
-_None yet._
+### 1. Confirm the web app's URL and its four entry routes
+
+The website builds every app link through `lib/appLinks.ts` (milestone W7) using
+the contract in section 7 of the project brief:
+
+| Button | Link |
+|---|---|
+| Sign up | `{APP_URL}/signup?lang={lang}` |
+| Log in | `{APP_URL}/login?lang={lang}` |
+| Get your report explained | `{APP_URL}/reports/new?lang={lang}` |
+| Book a teleconsultation | `{APP_URL}/doctors?lang={lang}` |
+
+**Needed from the app:** confirmation that these four routes exist and accept a
+`lang` parameter of `en`, `hi` or `mr`, and the app's deployed URL for
+`NEXT_PUBLIC_APP_URL`.
+
+**Until then:** every app button on the website shows an "Early access opening
+soon" state pointing at the Contact page. No dead links are shipped.
+
+Note that `NEXT_PUBLIC_APP_URL` is baked in when the site is built, because the
+site is a static export. When the app is deployed, the website needs a rebuild
+and redeploy — changing a setting alone will not do it.
+
+### 2. `brand/tokens.json` has changed — please copy it across
+
+Version 2.0.0 to 3.0.0. Colour values are untouched; the additions are:
+
+- `motion` — durations (150/300/600 ms), two easing curves, reveal distance and
+  the thread's stroke width.
+- `font.family.display` — the headline face, currently `Eczar`.
+
+Section 7 of the brief asks that this file stay identical in both repositories.
 
 ## Done
 

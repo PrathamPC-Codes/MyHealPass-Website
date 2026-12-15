@@ -5,8 +5,6 @@ import {routing} from '@/i18n/routing';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import en from '@/messages/en.json';
-import hi from '@/messages/hi.json';
-import mr from '@/messages/mr.json';
 
 /**
  * Display-face specimen: the two candidates for headlines, side by side, in all
@@ -40,10 +38,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
 }
 
+// The real hero headline, which exists in all three languages.
 const SAMPLES = [
-  {lang: 'en', label: 'English', text: en.Home.hero.heading},
-  {lang: 'hi', label: 'हिन्दी', text: hi.Home.hero.heading},
-  {lang: 'mr', label: 'मराठी', text: mr.Home.hero.heading}
+  {lang: 'en', label: 'English', text: en.Home.hero.headingCycle.en},
+  {lang: 'hi', label: 'हिन्दी', text: en.Home.hero.headingCycle.hi},
+  {lang: 'mr', label: 'मराठी', text: en.Home.hero.headingCycle.mr}
 ];
 
 const CANDIDATES = [

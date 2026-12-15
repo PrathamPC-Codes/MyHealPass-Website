@@ -6,7 +6,7 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {SiteHeader} from '@/components/SiteHeader';
-import {PlaceholderNotice} from '@/components/PlaceholderNotice';
+import {TranslationNotice} from '@/components/TranslationNotice';
 import {SiteFooter} from '@/components/SiteFooter';
 import {THEME_STORAGE_KEY} from '@/lib/theme';
 import '../globals.css';
@@ -84,7 +84,7 @@ export default async function LocaleLayout({
           >
             {t('skipToContent')}
           </a>
-          <PlaceholderNotice />
+          <TranslationNotice />
           <SiteHeader />
           <main id="main" className="flex-1">
             {children}

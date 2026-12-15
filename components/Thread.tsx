@@ -54,6 +54,20 @@ export function Thread({
   const root = useRef<SVGSVGElement>(null);
   const maskId = useId().replace(/:/g, '');
 
+  /**
+   * The mask region has to be given in user space, explicitly.
+   *
+   * A mask defaults to objectBoundingBox units, and the thread's path is a
+   * vertical line — whose bounding box is zero pixels wide. The mask region
+   * then collapses to nothing and hides the entire path, so a dashed thread
+   * renders as blank space. Reading the numbers off the viewBox and pinning
+   * the mask to user space is what makes it appear at all.
+   */
+  const [vbX, vbY, vbWidth, vbHeight] = viewBox
+    .split(/[\s,]+/)
+    .map(Number)
+    .map((value) => (Number.isFinite(value) ? value : 0));
+
   useEffect(() => {
     if (draw === false) return;
     // Reduced motion: the thread is simply already there. Nothing moves, and
@@ -87,11 +101,15 @@ export function Thread({
           : {trigger: element, start: 'top 85%', once: true};
 
         if (variant === 'dashed' && wipe) {
-          const height = element.viewBox.baseVal.height || 100;
           gsap.fromTo(
             wipe,
             {attr: {height: 0}},
-            {attr: {height}, ease: 'none', duration: onScroll ? undefined : 0.6, scrollTrigger}
+            {
+              attr: {height: vbHeight},
+              ease: 'none',
+              duration: onScroll ? undefined : 0.6,
+              scrollTrigger
+            }
           );
           return;
         }
@@ -108,7 +126,7 @@ export function Thread({
       cancelled = true;
       context?.revert();
     };
-  }, [d, variant, draw]);
+  }, [d, variant, draw, vbHeight]);
 
   const dashed = variant === 'dashed';
 
@@ -123,8 +141,19 @@ export function Thread({
       preserveAspectRatio={preserveAspectRatio}
     >
       {dashed && (
-        <mask id={maskId}>
-          <rect data-thread-wipe x="0" y="0" width="100%" height="100%" fill="white" />
+        <mask id={maskId} maskUnits="userSpaceOnUse" x={vbX} y={vbY} width={vbWidth} height={vbHeight}>
+          {/*
+            Starts fully open, so the thread is visible with no JavaScript at
+            all; the animation closes it and then draws it back.
+          */}
+          <rect
+            data-thread-wipe
+            x={vbX}
+            y={vbY}
+            width={vbWidth}
+            height={vbHeight}
+            fill="white"
+          />
         </mask>
       )}
       <path

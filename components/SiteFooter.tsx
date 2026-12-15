@@ -3,7 +3,7 @@ import {Container} from './Container';
 import {Logo} from './Logo';
 import {LanguageSwitcher} from './LanguageSwitcher';
 import {Link} from '@/i18n/navigation';
-import {mainNav, footerNav} from '@/lib/nav';
+import {footerNav} from '@/lib/nav';
 
 export function SiteFooter() {
   const t = useTranslations('Footer');
@@ -11,45 +11,47 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-auto border-t border-border bg-surface">
-      <Container className="grid gap-10 py-12 sm:grid-cols-[1.4fr_1fr_1fr]">
+      <Container className="grid gap-10 py-14 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
         <div>
           <Logo />
-          <p className="mt-3 max-w-sm text-sm text-fg-muted">{t('placeholder')}</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-muted">
+            {t('description')}
+          </p>
+          <p className="mt-4 text-sm font-semibold text-fg">{t('earlyAccess')}</p>
         </div>
 
-        <nav aria-label={t('pages')}>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
-            {t('pages')}
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {[...mainNav, ...footerNav].map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
-                >
-                  {nav(item.labelKey)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
-            {t('languages')}
-          </h2>
-          <div className="mt-3">
-            <LanguageSwitcher />
-          </div>
-        </div>
+        {footerNav.map((column) => (
+          <nav key={column.titleKey} aria-label={t(column.titleKey)}>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
+              {t(column.titleKey)}
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {column.items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
+                  >
+                    {nav(item.labelKey)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </Container>
 
       <div className="border-t border-border">
-        <Container className="py-5">
+        <Container className="flex flex-wrap items-center justify-between gap-4 py-5">
           <p className="text-sm text-fg-muted">
             {t('copyright', {year: new Date().getFullYear()})}
           </p>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
+              {t('languages')}
+            </span>
+            <LanguageSwitcher />
+          </div>
         </Container>
       </div>
     </footer>

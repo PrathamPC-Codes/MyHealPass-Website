@@ -5,15 +5,49 @@ export type NavItem = {
   labelKey: string;
 };
 
-/** Links in the header. Add a page here once its route exists. */
+/**
+ * Links in the header. Twelve public pages do not fit across a header, so this
+ * is the short list a patient needs; everything else is reachable from the
+ * footer, which is grouped.
+ */
 export const mainNav: NavItem[] = [
+  {href: '/how-it-works', labelKey: 'howItWorks'},
+  {href: '/roadmap', labelKey: 'roadmap'},
+  {href: '/for-doctors', labelKey: 'forDoctors'},
   {href: '/about', labelKey: 'about'},
   {href: '/faq', labelKey: 'faq'},
   {href: '/contact', labelKey: 'contact'}
 ];
 
-/** Links in the footer, beyond those above. */
-export const footerNav: NavItem[] = [{href: '/privacy', labelKey: 'privacy'}];
+/** Footer, in three columns. Every public page appears in exactly one of them. */
+export const footerNav: {titleKey: string; items: NavItem[]}[] = [
+  {
+    titleKey: 'product',
+    items: [
+      {href: '/how-it-works', labelKey: 'howItWorks'},
+      {href: '/ai-report-summary', labelKey: 'aiReportSummary'},
+      {href: '/teleconsultation', labelKey: 'teleconsultation'},
+      {href: '/roadmap', labelKey: 'roadmap'}
+    ]
+  },
+  {
+    titleKey: 'company',
+    items: [
+      {href: '/about', labelKey: 'about'},
+      {href: '/for-doctors', labelKey: 'forDoctors'},
+      {href: '/faq', labelKey: 'faq'},
+      {href: '/contact', labelKey: 'contact'}
+    ]
+  },
+  {
+    titleKey: 'legal',
+    items: [
+      {href: '/privacy', labelKey: 'privacy'},
+      {href: '/terms', labelKey: 'terms'},
+      {href: '/medical-disclaimer', labelKey: 'medicalDisclaimer'}
+    ]
+  }
+];
 
 export const localeNames: Record<string, string> = {
   en: 'English',

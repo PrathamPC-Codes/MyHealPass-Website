@@ -1,57 +1,57 @@
 {
   "Meta": {
-    "localeName": "मराठी"
+    "localeName": "मराठी",
+    "translated": "no"
   },
-  "Notice": {
-    "text": "प्रिव्ह्यू बिल्ड — या साइटवरील प्रत्येक शब्द टप्पा W5 पर्यंत प्लेसहोल्डर आहे."
+  "Translation": {
+    "notice": "हे पान अद्याप मराठीत उपलब्ध नाही. सध्या ते इंग्रजीत दाखवले जात आहे."
   },
   "Nav": {
-    "home": "MyHealPass होम",
-    "primary": "मुख्य",
-    "languages": "भाषा",
-    "skipToContent": "मुख्य मजकुराकडे जा",
-    "openMenu": "मेनू उघडा",
-    "closeMenu": "मेनू बंद करा",
-    "about": "परिचय",
-    "faq": "प्रश्न",
-    "contact": "संपर्क",
-    "privacy": "गोपनीयता"
+    "home": "MyHealPass home",
+    "primary": "Main",
+    "languages": "Language",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "howItWorks": "How it works",
+    "aiReportSummary": "Report summary",
+    "teleconsultation": "Consultations",
+    "roadmap": "What is coming",
+    "forDoctors": "For doctors",
+    "about": "About",
+    "faq": "Questions",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "medicalDisclaimer": "Medical disclaimer"
   },
   "Theme": {
-    "toDark": "डार्क मोडवर जा",
-    "toLight": "लाइट मोडवर जा"
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   },
   "Footer": {
-    "placeholder": "प्लेसहोल्डर फूटर मजकूर. प्रत्यक्ष वर्णन टप्पा W5 मध्ये येईल.",
-    "pages": "पाने",
-    "languages": "भाषा",
-    "copyright": "© {year} MyHealPass"
+    "description": "MyHealPass helps patients considering treatment in India understand their medical reports and speak to Indian specialists online, before they travel.",
+    "product": "What it does",
+    "company": "About us",
+    "legal": "Legal",
+    "languages": "Language",
+    "copyright": "© {year} MyHealPass",
+    "earlyAccess": "Early access. The web app is not open yet."
   },
   "Home": {
     "hero": {
-      "eyebrow": "आयब्रो लेबल",
-      "heading": "सुमारे आठ शब्दांचे शीर्षक इथे येईल",
-      "body": "सुमारे तीस शब्दांचा आधारभूत परिच्छेद इथे येईल, अशा सोप्या भाषेत की फोनवर वाचणाऱ्या रुग्णाला तो सहज समजेल.",
-      "primary": "मुख्य कृती",
-      "secondary": "दुसरी कृती",
-      "panelLabel": "नमुना पॅनेल",
-      "rows": {
-        "a": {
-          "title": "यादी घटक एक",
-          "body": "दुसऱ्या ओळीचा मजकूर"
-        },
-        "b": {
-          "title": "यादी घटक दोन",
-          "body": "दुसऱ्या ओळीचा मजकूर"
-        },
-        "c": {
-          "title": "यादी घटक तीन",
-          "body": "दुसऱ्या ओळीचा मजकूर"
-        }
+      "eyebrow": "Early access",
+      "headingCycle": {
+        "en": "Understand your medical report in your own language",
+        "hi": "अपनी मेडिकल रिपोर्ट अपनी भाषा में समझें",
+        "mr": "तुमचा वैद्यकीय अहवाल तुमच्या भाषेत समजून घ्या"
       },
+      "body": "MyHealPass is for patients and families considering treatment in India. Upload a written report, read it explained in plain English, Hindi or Marathi, and speak to an Indian specialist online before you travel.",
+      "primary": "See how it works",
+      "secondary": "What is coming next",
       "picker": {
-        "label": "तुम्ही आत्ता कुठे आहात?",
-        "difference": "सध्या भारत तुमच्यापेक्षा {hours} तास पुढे आहे."
+        "label": "Where are you now?",
+        "difference": "India is {hours} hours ahead of you right now."
       },
       "cities": {
         "nairobi": "नैरोबी",
@@ -63,121 +63,268 @@
         "india": "भारत"
       }
     },
-    "features": {
-      "eyebrow": "विभाग लेबल",
-      "title": "इथे विभागाचे शीर्षक येईल",
-      "body": "शीर्षकाखाली साधारण एवढ्याच लांबीची एक-दोन वाक्ये येतील.",
+    "can": {
+      "title": "Three things you can do today",
+      "body": "This is Phase 1. Everything listed here is what the web app does when it opens; nothing on this page describes a feature that is still being planned.",
       "items": {
         "a": {
-          "title": "वैशिष्ट्य एक",
-          "body": "एका वैशिष्ट्याचे वर्णन करणाऱ्या दोन छोट्या ओळी."
+          "title": "Read your report in plain language",
+          "body": "Upload a written medical report — a PDF with selectable text, or text you paste in — and get a plain-language summary in English, Hindi or Marathi.",
+          "link": "About report summaries"
         },
         "b": {
-          "title": "वैशिष्ट्य दोन",
-          "body": "एका वैशिष्ट्याचे वर्णन करणाऱ्या दोन छोट्या ओळी."
+          "title": "Ask questions about it",
+          "body": "Ask about your own report in any of the three languages. Answers come only from your report, not from the internet and not from anyone else's records.",
+          "link": "About report summaries"
         },
         "c": {
-          "title": "वैशिष्ट्य तीन",
-          "body": "एका वैशिष्ट्याचे वर्णन करणाऱ्या दोन छोट्या ओळी."
+          "title": "Speak to an Indian specialist",
+          "body": "Book an online consultation. A Google Meet link is created automatically and opens in a new tab at the time you booked.",
+          "link": "About consultations"
         }
       }
     },
     "steps": {
-      "title": "इथे तीन टप्पे येतील",
-      "body": "टप्प्यांची ओळख करून देणारे एक वाक्य इथे येईल.",
+      "title": "How to start",
+      "body": "Three steps, once early access opens.",
       "items": {
         "a": {
-          "title": "टप्पा एक",
-          "body": "आधी काय होते हे सांगणारी एक छोटी ओळ."
+          "title": "Create a free account",
+          "body": "No charge to use MyHealPass during early access."
         },
         "b": {
-          "title": "टप्पा दोन",
-          "body": "त्यानंतर काय होते हे सांगणारी एक छोटी ओळ."
+          "title": "Upload your report",
+          "body": "Read the summary in the language you choose."
         },
         "c": {
-          "title": "टप्पा तीन",
-          "body": "शेवटी काय होते हे सांगणारी एक छोटी ओळ."
+          "title": "Book a consultation",
+          "body": "Only if you want a specialist's opinion. Any fee is shown before you book."
         }
       }
     },
-    "stats": {
-      "title": "इथे आकडे येतील",
-      "body": "प्रत्यक्ष आकडे येईपर्यंत इथे डॅशच राहतील. काल्पनिक आकडे देणे रिकामे ठेवण्यापेक्षा वाईट ठरेल.",
-      "items": {
-        "a": {
-          "label": "मेट्रिक लेबल एक",
-          "value": "—"
-        },
-        "b": {
-          "label": "मेट्रिक लेबल दोन",
-          "value": "—"
-        },
-        "c": {
-          "label": "मेट्रिक लेबल तीन",
-          "value": "—"
-        }
-      }
+    "phases": {
+      "title": "What works now, and what is coming",
+      "body": "MyHealPass is being built in phases. This is what is in each one.",
+      "nowLabel": "Now",
+      "comingLabel": "Coming",
+      "link": "See the full roadmap"
+    },
+    "limits": {
+      "title": "What MyHealPass does not do",
+      "a": "The AI summary helps you understand your report. It is not a diagnosis and not medical advice.",
+      "b": "Phase 1 reads written reports only — not scanned images, photographs or DICOM scans.",
+      "c": "A consultation gives you a written specialist opinion. It is not a prescription."
     },
     "cta": {
-      "heading": "इथे समारोपाची ओळ येईल",
-      "body": "वाचकाला पुढचे पाऊल उचलण्यास सांगणारे एक वाक्य.",
-      "button": "मुख्य कृती"
+      "heading": "Early access is opening soon",
+      "body": "The web app is not open yet. If you would like to hear when it opens, or you are a doctor or hospital who wants to take part, get in touch.",
+      "button": "Get in touch"
     }
   },
-  "About": {
-    "title": "परिचय",
-    "intro": "या पानाचा एका वाक्यातील परिचय इथे येईल.",
-    "p1": "सुमारे चाळीस शब्दांचा परिच्छेद इथे येईल. त्यात सोप्या भाषेत सांगितले जाईल की MyHealPass काय आहे आणि कोणासाठी आहे. हे शब्द टप्पा W5 पर्यंत प्लेसहोल्डर आहेत.",
-    "p2": "तेवढ्याच लांबीचा दुसरा परिच्छेद इथे येईल, ज्यात पहिल्या परिच्छेदात न आलेला भाग असेल.",
-    "p3": "एक छोटा तिसरा परिच्छेद पान संपवतो."
-  },
-  "Faq": {
-    "title": "प्रश्न",
-    "intro": "नेहमीचे प्रश्न आणि त्यांची उत्तरे या पानावर येतील.",
-    "items": {
+  "HowItWorks": {
+    "title": "How it works",
+    "intro": "From the report in your hand to a specialist's opinion, step by step.",
+    "phase1": "Available in Phase 1",
+    "phase2": "Coming in a later phase",
+    "stages": {
       "a": {
-        "q": "पहिला प्रश्न इथे येईल?",
-        "a": "सोप्या भाषेत, तांत्रिक शब्दांशिवाय, दोन ओळींचे उत्तर इथे येईल."
+        "title": "Your report",
+        "body": "You upload a written medical report, or paste the text in. It stays yours."
       },
       "b": {
-        "q": "दुसरा प्रश्न इथे येईल?",
-        "a": "सोप्या भाषेत, तांत्रिक शब्दांशिवाय, दोन ओळींचे उत्तर इथे येईल."
+        "title": "A plain-language summary",
+        "body": "The report is explained in English, Hindi or Marathi — whichever you choose. You can ask questions about it afterwards."
       },
       "c": {
-        "q": "तिसरा प्रश्न इथे येईल?",
-        "a": "सोप्या भाषेत, तांत्रिक शब्दांशिवाय, दोन ओळींचे उत्तर इथे येईल."
+        "title": "A consultation",
+        "body": "You pick a specialist and a time. A Google Meet link is created automatically, and you both join from your own browsers."
       },
       "d": {
-        "q": "चौथा प्रश्न इथे येईल?",
-        "a": "सोप्या भाषेत, तांत्रिक शब्दांशिवाय, दोन ओळींचे उत्तर इथे येईल."
+        "title": "Visa, flight and stay",
+        "body": "Planning the journey itself is not part of Phase 1. It is on the roadmap for a later phase."
+      },
+      "e": {
+        "title": "Treatment",
+        "body": "Booking treatment through MyHealPass, with the price shown upfront, is planned for Phase 2."
+      },
+      "f": {
+        "title": "Aftercare",
+        "body": "Follow-up and medication reminders after you return home are planned for Phase 3."
+      }
+    },
+    "note": "Only the first three stages exist today. The rest are marked as coming so you can see where MyHealPass is going, not so you expect them now."
+  },
+  "AiReportSummary": {
+    "title": "Report summary and questions",
+    "intro": "A medical report written for a doctor is hard to read if you are not one. This explains yours in words you already use.",
+    "whatTitle": "What it does",
+    "what": "You upload a written report. MyHealPass produces a plain-language summary of it, and you can then ask questions about that report and get answers drawn only from it.",
+    "languagesTitle": "In three languages",
+    "languages": "English, Hindi and Marathi. You can ask your question in any of the three. More languages are planned for a later phase.",
+    "privacyTitle": "Your report stays yours",
+    "privacy": "Your report is processed only with your consent. You can delete your reports and their summaries at any time, and they are not shared with anyone without your permission.",
+    "limitsTitle": "What it will not do",
+    "limitA": "It explains your report. It does not diagnose you and it is not medical advice. Decisions about your treatment belong to you and your doctor.",
+    "limitB": "It reads written reports — a PDF with selectable text, or text you paste. It cannot read scanned images, photographs of a report, or DICOM scans.",
+    "limitC": "Answers come only from your own report. If something is not in the report, it will say so rather than guess.",
+    "disclaimerLink": "Read the medical disclaimer"
+  },
+  "Teleconsultation": {
+    "title": "Online consultations",
+    "intro": "Speak to an Indian specialist from home, before you decide anything about travelling.",
+    "howTitle": "How booking works",
+    "howA": "Choose a specialist and a time that suits you.",
+    "howB": "A Google Meet link is created automatically when you book.",
+    "howC": "At the time of the consultation, the link opens in a new tab. You and the specialist both join from your own browsers.",
+    "prepareTitle": "What to have ready",
+    "prepareA": "Your report, and the summary if you have made one.",
+    "prepareB": "The questions you most want answered, written down.",
+    "prepareC": "A quiet place and a working camera and microphone.",
+    "timeTitle": "India is on one clock",
+    "time": "The whole of India keeps a single time zone, so there is only ever one time difference to work out between you and your specialist.",
+    "notPrescriptionTitle": "A written opinion, not a prescription",
+    "notPrescription": "A consultation gives you a specialist's written opinion. It is not a prescription, and it does not replace the doctor treating you where you live.",
+    "feeTitle": "Fees",
+    "fee": "MyHealPass is free to use during early access. If a consultation has a fee, you see it before you book — never afterwards."
+  },
+  "Roadmap": {
+    "title": "What is coming",
+    "intro": "MyHealPass is being built in three phases. This is all of it, including the parts that do not exist yet.",
+    "nowLabel": "Now",
+    "comingLabel": "Coming",
+    "phases": {
+      "one": {
+        "name": "Phase 1",
+        "status": "now",
+        "body": "AI report summaries and questions in English, Hindi and Marathi. Teleconsultation booking with automatic Google Meet links."
+      },
+      "two": {
+        "name": "Phase 2",
+        "status": "coming",
+        "body": "A price reality score and transparent quotes. A live dashboard for your family. A journey tracker covering visa, flight, stay, treatment and aftercare."
+      },
+      "three": {
+        "name": "Phase 3",
+        "status": "coming",
+        "body": "Android and iOS apps. Aftercare and medication follow-up. More languages."
+      }
+    },
+    "appsNote": "There are no mobile apps yet, and MyHealPass is not in the Play Store or the App Store. Today it runs in your browser. Android and iOS apps are Phase 3."
+  },
+  "ForDoctors": {
+    "title": "For doctors and hospitals",
+    "intro": "MyHealPass is looking for specialists and NABH-accredited hospitals to work with.",
+    "bodyA": "Patients arrive having already read their own report in their own language, with their questions written down. That tends to make a first consultation shorter and more useful for everyone in it.",
+    "bodyB": "If you are a specialist, or you work at an NABH-accredited hospital, and you would like to take part, please get in touch.",
+    "contactLabel": "Write to",
+    "email": "[To be confirmed: the MyHealPass contact email address]",
+    "statusNote": "MyHealPass is pre-launch. Partnerships are being arranged now, before the web app opens."
+  },
+  "About": {
+    "title": "About MyHealPass",
+    "intro": "Why this exists, and who is building it.",
+    "missionTitle": "The problem",
+    "mission": "Someone considering treatment in India is usually reading a medical report written for a doctor, in a language that is not their first, about a decision that matters a great deal. MyHealPass is meant to make that one step easier: understand the report, ask questions about it, and speak to a specialist before committing to travel.",
+    "whoTitle": "Who it is for",
+    "who": "Patients and their families who are considering treatment in India, including Indian-origin families living abroad. Phase 1 is in English, Hindi and Marathi.",
+    "founderTitle": "Who is behind it",
+    "founder": "MyHealPass was founded by Prathamesh Chavan, a pharmacist and a postgraduate student in medical technology.",
+    "companyLabel": "Company",
+    "company": "[To be confirmed: registered company name, or “registration in progress”]",
+    "statusTitle": "Where things stand",
+    "status": "MyHealPass is pre-launch. The web app is not open yet, and this site deliberately carries no patient numbers, success rates or hospital names, because there are none to report honestly."
+  },
+  "Faq": {
+    "title": "Questions",
+    "intro": "Answered only from what MyHealPass actually does today.",
+    "items": {
+      "a": {
+        "q": "Can I use MyHealPass now?",
+        "a": "Not yet. MyHealPass is pre-launch and the web app is not open. You can get in touch to hear when early access opens."
+      },
+      "b": {
+        "q": "Is there an app I can download?",
+        "a": "No. MyHealPass runs in your browser. It is not in the Play Store or the App Store. Android and iOS apps are planned for Phase 3."
+      },
+      "c": {
+        "q": "What does it cost?",
+        "a": "MyHealPass is free to use during early access. If a consultation has a fee, it is shown to you before you book."
+      },
+      "d": {
+        "q": "What kind of report can it read?",
+        "a": "A written report: a PDF with text you can select, or text you paste in. It cannot read scanned images, photographs of a report, or DICOM scans."
+      },
+      "e": {
+        "q": "Which languages does it work in?",
+        "a": "English, Hindi and Marathi. You can ask questions in any of the three."
+      },
+      "f": {
+        "q": "Is the summary medical advice?",
+        "a": "No. It helps you understand your report. It is not a diagnosis and not medical advice, and it does not replace your doctor."
+      },
+      "g": {
+        "q": "Who can see my report?",
+        "a": "Your report is processed only with your consent, and it is not shared with anyone without your permission. You can delete your reports and their summaries at any time."
+      },
+      "h": {
+        "q": "Will a consultation give me a prescription?",
+        "a": "No. A consultation gives you a specialist's written opinion, not a prescription."
       }
     }
   },
   "Contact": {
-    "title": "संपर्क",
-    "intro": "MyHealPass पर्यंत कसे पोहोचायचे हे या पानावर सांगितले जाईल.",
-    "p1": "कोणते प्रश्न इथे विचारावेत आणि त्यांचे उत्तर किती लवकर मिळते हे सांगणारा छोटा परिच्छेद.",
-    "pending": {
-      "title": "अजून संपर्क तपशील नाहीत",
-      "body": "या पानावर जाणीवपूर्वक कोणताही पत्ता, दूरध्वनी क्रमांक किंवा फॉर्म ठेवलेला नाही. आरोग्य उत्पादनासाठी काल्पनिक संपर्क दिल्यास लोक कुठेच पोहोचणार नाहीत. प्रत्यक्ष तपशील टप्पा W5 मध्ये येतील."
-    }
+    "title": "Contact",
+    "intro": "MyHealPass is pre-launch. Get in touch to hear when early access opens, or to take part as a doctor or hospital.",
+    "emailLabel": "Email",
+    "email": "[To be confirmed: the MyHealPass contact email address]",
+    "noFormTitle": "No contact form yet",
+    "noForm": "There is no form on this page. A form needs a service to receive it, and no free one has been chosen yet — so email is the only route, and it is a real one rather than a button that goes nowhere.",
+    "noPhone": "MyHealPass does not publish a phone number."
+  },
+  "Legal": {
+    "label": "Draft",
+    "notice": "This is a draft, written to be reviewed by a lawyer before launch. It is not yet a binding document, and it is kept out of search results until it has been reviewed."
   },
   "Privacy": {
-    "title": "गोपनीयता",
-    "status": {
-      "label": "अजून धोरण नाही",
-      "heading": "हे पान प्लेसहोल्डर आहे, गोपनीयता धोरण नाही.",
-      "body": "इथे लिहिलेले काहीही डेटा कसा हाताळला जाईल याचे वचन नाही. आरोग्य उत्पादनाच्या गोपनीयता सूचनेला कायदेशीर महत्त्व असते, आणि विश्वासार्ह वाटणारा मसुदा नसण्यापेक्षाही वाईट ठरेल, कारण लोक कोणीही न दिलेल्या वचनांवर विसंबून राहतील."
-    },
-    "needs": {
-      "intro": "सुरुवातीपूर्वी प्रत्यक्ष धोरण लिहून त्याची तपासणी होणे आवश्यक आहे. त्यात किमान हे असावे:",
-      "a": "कोणता वैयक्तिक आणि आरोग्यविषयक डेटा गोळा होतो, आणि का.",
-      "b": "तो कुठे, किती काळ ठेवला जातो, आणि तो कोण पाहू शकतो.",
-      "c": "कोणत्या तिसऱ्या पक्षांना त्यातील काही मिळते.",
-      "d": "आपला डेटा पाहण्यासाठी, दुरुस्त करण्यासाठी किंवा हटवण्यासाठी कसे सांगावे."
-    }
+    "title": "Privacy",
+    "intro": "What MyHealPass intends to do with your information when the web app opens.",
+    "scopeTitle": "What this covers",
+    "scope": "This describes the planned Phase 1 service. The web app is not open yet, so nothing here describes processing that is happening today. It takes effect when early access opens.",
+    "promisesTitle": "What MyHealPass promises",
+    "promiseA": "Your report is processed only with your consent.",
+    "promiseB": "You can delete your reports and their AI summaries at any time.",
+    "promiseC": "Your report is not shared with anyone without your permission.",
+    "openTitle": "Still to be settled",
+    "open": "A complete policy has to say more than the three promises above — how long data is kept, which other companies process any of it, and exactly how you exercise your rights under India's DPDP Act. Those answers are not written yet, and inventing them here would be worse than leaving the gap visible.",
+    "contactLine": "Questions about privacy can go to the contact address."
+  },
+  "Terms": {
+    "title": "Terms of use",
+    "intro": "The terms on which MyHealPass will be offered when the web app opens.",
+    "scopeTitle": "What this covers",
+    "scope": "This describes the planned Phase 1 service. The web app is not open yet. These terms take effect when early access opens.",
+    "serviceTitle": "What the service is",
+    "service": "MyHealPass explains written medical reports in plain language and arranges online consultations with specialists in India. It is an information and booking service. It does not provide treatment.",
+    "notAdviceTitle": "It is not medical advice",
+    "notAdvice": "Summaries and answers help you understand your own report. They are not a diagnosis and not medical advice. A consultation gives you a specialist's written opinion, not a prescription.",
+    "costTitle": "Cost",
+    "cost": "MyHealPass is free to use during early access. Where a consultation carries a fee, it is shown to you before you book.",
+    "openTitle": "Still to be settled",
+    "open": "Liability, governing law, how an account is closed and how disputes are handled all have to be written and reviewed by a lawyer before launch."
+  },
+  "MedicalDisclaimer": {
+    "title": "Medical disclaimer",
+    "intro": "The most important page on this site. Please read it before relying on anything MyHealPass tells you.",
+    "pointATitle": "This is not medical advice",
+    "pointA": "MyHealPass explains what is written in your report. It does not diagnose you, it does not tell you what treatment to have, and it does not change any medicine or dose. Those decisions belong to you and the doctor treating you.",
+    "pointBTitle": "An opinion is not a prescription",
+    "pointB": "A consultation with a specialist through MyHealPass gives you a written opinion. It is not a prescription and it does not replace the care of your own doctor.",
+    "pointCTitle": "Only your own report",
+    "pointC": "Summaries and answers are drawn only from the report you upload. If something is not in your report, MyHealPass will say so rather than fill the gap.",
+    "pointDTitle": "If something is urgent",
+    "pointD": "MyHealPass is not an emergency service and nobody is monitoring it for urgent cases. If you feel unwell or your report worries you, contact a doctor where you are."
   },
   "Setup": {
-    "styleguideLink": "डिझाइन सिस्टम पहा"
+    "styleguideLink": "View the design system"
   }
 }
