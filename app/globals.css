@@ -48,6 +48,21 @@
   --color-info: #1d4ed8;
 
   --font-sans: var(--font-mukta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-mukta), ui-serif, Georgia, serif;
+
+  /*
+   * Motion tokens, generated from brand/tokens.json. Three durations and three
+   * curves, used by GSAP and CSS alike. Nothing else may invent a duration.
+   */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --reveal-distance: 1.25rem;
+  --thread-width: 2;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;

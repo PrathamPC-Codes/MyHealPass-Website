@@ -1,5 +1,7 @@
 {
-  "Meta": {"localeName": "English"},
+  "Meta": {
+    "localeName": "English"
+  },
   "Notice": {
     "text": "Preview build — every word on this site is placeholder text until milestone W5."
   },
@@ -34,9 +36,31 @@
       "secondary": "Secondary action",
       "panelLabel": "Sample panel",
       "rows": {
-        "a": {"title": "List item one", "body": "Secondary line of text"},
-        "b": {"title": "List item two", "body": "Secondary line of text"},
-        "c": {"title": "List item three", "body": "Secondary line of text"}
+        "a": {
+          "title": "List item one",
+          "body": "Secondary line of text"
+        },
+        "b": {
+          "title": "List item two",
+          "body": "Secondary line of text"
+        },
+        "c": {
+          "title": "List item three",
+          "body": "Secondary line of text"
+        }
+      },
+      "picker": {
+        "label": "Where are you now?",
+        "difference": "India is {hours} hours ahead of you right now."
+      },
+      "cities": {
+        "nairobi": "Nairobi",
+        "dhaka": "Dhaka",
+        "baghdad": "Baghdad",
+        "tashkent": "Tashkent",
+        "dubai": "Dubai",
+        "london": "London",
+        "india": "India"
       }
     },
     "features": {
@@ -44,27 +68,54 @@
       "title": "A section heading goes here",
       "body": "One or two sentences of supporting text, roughly this length, sit underneath the section heading.",
       "items": {
-        "a": {"title": "Feature one", "body": "Two short lines of placeholder text describing a single feature."},
-        "b": {"title": "Feature two", "body": "Two short lines of placeholder text describing a single feature."},
-        "c": {"title": "Feature three", "body": "Two short lines of placeholder text describing a single feature."}
+        "a": {
+          "title": "Feature one",
+          "body": "Two short lines of placeholder text describing a single feature."
+        },
+        "b": {
+          "title": "Feature two",
+          "body": "Two short lines of placeholder text describing a single feature."
+        },
+        "c": {
+          "title": "Feature three",
+          "body": "Two short lines of placeholder text describing a single feature."
+        }
       }
     },
     "steps": {
       "title": "Three steps go here",
       "body": "A sentence introducing the steps sits here.",
       "items": {
-        "a": {"title": "Step one", "body": "A short line describing what happens first."},
-        "b": {"title": "Step two", "body": "A short line describing what happens next."},
-        "c": {"title": "Step three", "body": "A short line describing what happens last."}
+        "a": {
+          "title": "Step one",
+          "body": "A short line describing what happens first."
+        },
+        "b": {
+          "title": "Step two",
+          "body": "A short line describing what happens next."
+        },
+        "c": {
+          "title": "Step three",
+          "body": "A short line describing what happens last."
+        }
       }
     },
     "stats": {
       "title": "Numbers go here",
       "body": "These stay as dashes until there are real figures to show. Inventing them would be worse than leaving them empty.",
       "items": {
-        "a": {"label": "Metric label one", "value": "—"},
-        "b": {"label": "Metric label two", "value": "—"},
-        "c": {"label": "Metric label three", "value": "—"}
+        "a": {
+          "label": "Metric label one",
+          "value": "—"
+        },
+        "b": {
+          "label": "Metric label two",
+          "value": "—"
+        },
+        "c": {
+          "label": "Metric label three",
+          "value": "—"
+        }
       }
     },
     "cta": {
@@ -84,10 +135,22 @@
     "title": "Questions",
     "intro": "Common questions and their answers will sit on this page.",
     "items": {
-      "a": {"q": "First question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."},
-      "b": {"q": "Second question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."},
-      "c": {"q": "Third question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."},
-      "d": {"q": "Fourth question goes here?", "a": "A two-line answer sits here, in plain language and without jargon."}
+      "a": {
+        "q": "First question goes here?",
+        "a": "A two-line answer sits here, in plain language and without jargon."
+      },
+      "b": {
+        "q": "Second question goes here?",
+        "a": "A two-line answer sits here, in plain language and without jargon."
+      },
+      "c": {
+        "q": "Third question goes here?",
+        "a": "A two-line answer sits here, in plain language and without jargon."
+      },
+      "d": {
+        "q": "Fourth question goes here?",
+        "a": "A two-line answer sits here, in plain language and without jargon."
+      }
     }
   },
   "Contact": {

@@ -44,3 +44,6 @@ jobs:
 
       - name: Verify every page exported in every language
         run: npm run check:routes
+
+      - name: Check performance budgets
+        run: npm run check:bundle

@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import type {ReactNode} from 'react';
-import {Mukta} from 'next/font/google';
+import {Eczar, Mukta} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
@@ -18,6 +18,18 @@ const mukta = Mukta({
   subsets: ['latin', 'devanagari'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-mukta',
+  display: 'swap'
+});
+
+// The headline face. Eczar was drawn Devanagari-first and carries a warm,
+// slightly flared serif for Latin, so an English headline and a Hindi or
+// Marathi one feel like the same voice rather than two fonts taking turns.
+// Compare it against Anek Devanagari at /styleguide/type/; changing the face
+// means changing this import and brand/tokens.json -> font.family.display.
+const eczar = Eczar({
+  subsets: ['latin', 'devanagari'],
+  weight: ['600', '700'],
+  variable: '--font-display-face',
   display: 'swap'
 });
 
@@ -60,7 +72,7 @@ export default async function LocaleLayout({
   const t = await getTranslations('Nav');
 
   return (
-    <html lang={locale} dir="ltr" className={mukta.variable}>
+    <html lang={locale} dir="ltr" className={`${mukta.variable} ${eczar.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{__html: noFlashTheme}} />
       </head>

@@ -23,6 +23,11 @@ const pairs = [
   ['muted text on page (light)',     C.neutral['600'], C.neutral['0']],
   ['body text on surface (light)',   C.neutral['900'], C.neutral['50']],
   ['brand text on page (light)',     C.brand['700'],   C.neutral['0']],
+  // The mint accent as text: used where something has become clear or done
+  // (the India clock in the hero, a confirmed step). Verified on surface as
+  // well as on the page, because that is where it actually sits.
+  ['accent text on page (light)',     C.accent['700'],  C.neutral['0']],
+  ['accent text on surface (light)',  C.accent['700'],  C.neutral['50']],
   ['white on primary button',        C.neutral['0'],   C.brand['600']],
   ['white on accent button',         C.neutral['0'],   C.accent['700']],
   ['brand-700 on brand-50 chip',     C.brand['700'],   C.brand['50']],
@@ -37,6 +42,8 @@ const pairs = [
   ['muted text on page (dark)',      C.neutral['400'], C.neutral['950']],
   ['body text on surface (dark)',    C.neutral['100'], C.neutral['900']],
   ['brand text on page (dark)',      C.brand['300'],   C.neutral['950']],
+  ['accent text on page (dark)',     C.accent['300'],  C.neutral['950']],
+  ['accent text on surface (dark)',  C.accent['300'],  C.neutral['900']],
   ['neutral-950 on primary (dark)',  C.neutral['950'], C.brand['400']],
   ['neutral-950 on accent (dark)',   C.neutral['950'], C.accent['300']],
   ['brand-200 on brand-900 chip',    C.brand['200'],   C.brand['900']],

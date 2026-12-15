@@ -1,0 +1,19 @@
+{
+  "$comment": "Performance budgets, enforced by scripts/check-bundle.mjs in CI. 'limitKb' fails the build. 'targetKb' is the figure in docs/PROJECT_BRIEF.md section 4; where it is lower than the limit, the gap is printed on every run so it cannot be forgotten.",
+  "routes": {
+    "": {
+      "label": "home",
+      "limitKb": 200,
+      "targetKb": 150,
+      "note": "194 KB of this is Next.js App Router and React 19 themselves (react-dom alone is 72 KB gzipped). Closing the gap to 150 means removing the last client components from the page - theme toggle, language switcher, mobile menu - which is milestone W12, not something careful code can do."
+    },
+    "about": {"label": "about", "limitKb": 200, "targetKb": 150},
+    "faq": {"label": "faq", "limitKb": 200, "targetKb": 150},
+    "contact": {"label": "contact", "limitKb": 200, "targetKb": 150},
+    "privacy": {"label": "privacy", "limitKb": 200, "targetKb": 150}
+  },
+  "lazy": {
+    "largestChunkKb": 250,
+    "note": "The 3D hero, loaded only on capable devices and only after the page is on screen. Budget from section 4."
+  }
+}

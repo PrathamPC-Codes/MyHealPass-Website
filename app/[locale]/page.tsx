@@ -2,8 +2,11 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container} from '@/components/Container';
 import {Section, SectionHeading} from '@/components/Section';
 import {Card, CardIcon} from '@/components/Card';
+import {CyclingHeadline} from '@/components/hero/CyclingHeadline';
+import {HeroScene} from '@/components/hero/HeroScene';
+import {heroHeadlines} from '@/lib/headlines';
 import {ButtonLink} from '@/components/Button';
-import {Records, ShieldCheck, Share, Languages, Phone, Clock} from '@/components/Icons';
+import {Records, ShieldCheck, Share, Languages} from '@/components/Icons';
 
 export default async function HomePage({
   params
@@ -13,6 +16,8 @@ export default async function HomePage({
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Home');
+  // All three languages, the visitor's own first, for the cycling headline.
+  const headlines = heroHeadlines(locale);
 
   const features = [
     {key: 'a', icon: <Records />, tone: 'primary' as const},
@@ -25,30 +30,25 @@ export default async function HomePage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden py-20 sm:py-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 -top-48 h-[36rem] w-[36rem] rounded-full bg-primary opacity-[0.18] blur-[80px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-56 -left-36 h-[28rem] w-[28rem] rounded-full bg-accent opacity-[0.16] blur-[80px]"
-        />
-
-        <Container className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      {/*
+        Hero.
+        No background orbs: the composition is carried by the globe and the
+        thread, not by blurred colour. The headline is real text on the server
+        in the visitor's own language, so it reads before any script loads.
+      */}
+      <section className="py-16 sm:py-24">
+        <Container>
+          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-pill bg-primary-subtle px-3.5 py-1.5 text-sm font-semibold text-on-primary-subtle">
-                <span aria-hidden="true" className="h-2 w-2 rounded-pill bg-primary" />
+              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-fg-muted">
                 {t('hero.eyebrow')}
-              </span>
+              </p>
 
-              <h1 className="mt-6 text-display-lg font-extrabold tracking-tight text-balance">
-                {t('hero.heading')}
+              <h1 className="mt-5 font-display text-display-lg font-semibold tracking-tight text-balance">
+                <CyclingHeadline variants={headlines} />
               </h1>
 
-              <p className="mt-5 max-w-prose text-xl text-fg-muted">
+              <p className="mt-6 max-w-prose text-xl leading-relaxed text-fg-muted">
                 {t('hero.body')}
               </p>
 
@@ -60,33 +60,10 @@ export default async function HomePage({
                   {t('hero.secondary')}
                 </ButtonLink>
               </div>
+
             </div>
 
-            {/* A stand-in for the product shot that arrives with real assets. */}
-            <div className="rounded-xl border border-border bg-surface p-6 shadow-[0_24px_50px_-24px] shadow-fg/25">
-              <p className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
-                {t('hero.panelLabel')}
-              </p>
-              <ul className="mt-4 divide-y divide-border">
-                {[
-                  {icon: <Records />, tone: 'subtle' as const, key: 'a'},
-                  {icon: <Phone />, tone: 'subtle' as const, key: 'b'},
-                  {icon: <Clock />, tone: 'subtle' as const, key: 'c'}
-                ].map((row) => (
-                  <li key={row.key} className="flex items-center gap-3 py-3.5">
-                    <CardIcon tone={row.tone}>{row.icon}</CardIcon>
-                    <span className="min-w-0">
-                      <span className="block font-semibold">
-                        {t(`hero.rows.${row.key}.title`)}
-                      </span>
-                      <span className="block text-sm text-fg-muted">
-                        {t(`hero.rows.${row.key}.body`)}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <HeroScene />
           </div>
         </Container>
       </section>

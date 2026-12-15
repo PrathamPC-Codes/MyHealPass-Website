@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import {setRequestLocale} from 'next-intl/server';
 import tokens from '@/brand/tokens.json';
+import {Thread} from '@/components/Thread';
 
 export const metadata: Metadata = {
   title: 'Design system — MyHealPass',
@@ -313,6 +314,77 @@ export default async function StyleguidePage({
                 </div>
               </div>
             ))}
+          </div>
+        </Section>
+
+        <Section
+          title="Motion"
+          description="Three durations and two curves, from brand/tokens.json. Nothing in the site may invent its own. Hover a swatch to see its duration."
+        >
+          <div className="flex flex-wrap gap-4">
+            {Object.entries(tokens.motion.duration).map(([name, value]) => (
+              <div key={name} className="text-center">
+                <div
+                  className="h-20 w-20 rounded-md border border-border-strong bg-primary-subtle transition-colors hover:bg-primary"
+                  style={{
+                    transitionDuration: value,
+                    transitionTimingFunction: tokens.motion.ease.out
+                  }}
+                />
+                <div className="mt-2 font-mono text-xs text-fg-muted">
+                  {name} · {value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <dl className="mt-8 grid gap-2 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6">
+            {Object.entries(tokens.motion.ease)
+              .filter(([name]) => !name.startsWith('$'))
+              .map(([name, value]) => (
+                <div key={name} className="contents">
+                  <dt className="font-semibold">{name}</dt>
+                  <dd className="font-mono text-xs text-fg-muted">{value}</dd>
+                </div>
+              ))}
+          </dl>
+        </Section>
+
+        <Section
+          title="The thread"
+          description="One violet stroke, the same width as the line icons. Solid means a thing that is already true; dashed means a thing still being drawn. Both draw themselves on scroll, and both sit still for anyone who has asked for reduced motion."
+        >
+          <div className="flex flex-wrap items-start gap-12">
+            <div className="text-center">
+              <Thread
+                viewBox="0 0 2 180"
+                preserveAspectRatio="none"
+                d="M1 0 C1 60 1 120 1 180"
+                variant="solid"
+                draw="mount"
+                className="h-44 w-[2px]"
+              />
+              <p className="mt-3 font-mono text-xs text-fg-muted">solid</p>
+            </div>
+            <div className="text-center">
+              <Thread
+                viewBox="0 0 2 180"
+                preserveAspectRatio="none"
+                d="M1 0 C1 60 1 120 1 180"
+                variant="dashed"
+                draw="mount"
+                className="h-44 w-[2px]"
+              />
+              <p className="mt-3 font-mono text-xs text-fg-muted">dashed</p>
+            </div>
+
+            <p className="max-w-prose text-sm leading-relaxed text-fg-muted">
+              Reduced motion: the thread is simply already drawn, the hero&rsquo;s
+              globe is replaced by its still picture, and the headline stops
+              changing language. Nothing is lost, because none of those carried
+              information — every one is also said in text. To check it, turn on
+              &ldquo;reduce motion&rdquo; in your system settings and reload.
+            </p>
           </div>
         </Section>
       </div>

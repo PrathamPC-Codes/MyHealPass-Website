@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const out = path.join(process.cwd(), 'out');
 const locales = ['en', 'hi', 'mr'];
-const pages = ['', 'about', 'faq', 'contact', 'privacy', 'styleguide'];
+const pages = ['', 'about', 'faq', 'contact', 'privacy', 'styleguide', 'styleguide/type'];
 
 if (!fs.existsSync(out)) {
   console.error('No out/ directory. Run the build first.');
