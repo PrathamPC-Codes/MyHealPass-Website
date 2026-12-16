@@ -2,6 +2,8 @@ import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
+import {AppLink} from '@/components/AppLink';
+import type {Locale} from '@/i18n/routing';
 
 export async function generateMetadata({
   params
@@ -17,11 +19,12 @@ export async function generateMetadata({
 export default async function TeleconsultationPage({
   params
 }: {
-  params: Promise<{locale: string}>;
+  params: Promise<{locale: Locale}>;
 }) {
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Teleconsultation');
+  const tApp = await getTranslations('App');
 
   return (
     <>
@@ -79,6 +82,12 @@ export default async function TeleconsultationPage({
               <p className="mt-2.5 leading-relaxed text-fg-muted">{block.body}</p>
             </section>
           ))}
+        </div>
+
+        <div className="mt-12">
+          <AppLink target="book" locale={locale} size="lg">
+            {tApp('book')}
+          </AppLink>
         </div>
       </Container>
     </>

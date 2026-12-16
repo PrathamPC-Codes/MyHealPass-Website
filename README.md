@@ -5,8 +5,8 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0**–**W6** are complete: setup, design system, layout shell, home
-layout, inner pages, creative direction and real English content.
+Milestones **W0**–**W7** are complete: setup, design system, layout shell, home
+layout, inner pages, creative direction, real English content and app links.
 
 English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
 Marathi deliberately carry the English text for now — translation is milestone
@@ -61,7 +61,8 @@ Pages that exist today, in all three languages:
 | `npm run check:contrast` | Fail if any colour pair drops below WCAG AA |
 | `npm run check:routes` | Fail if the build is missing a page (needs `out/`) |
 | `npm run check:bundle` | Fail if a route's JavaScript goes over budget (needs `out/`) |
-| `npm run check:built` | Both of the above, after a build |
+| `npm run check:links` | Fail on a dead link, or an app link that breaks the contract (needs `out/`) |
+| `npm run check:built` | All three of the above, after a build |
 | `npm run check` | Lint, typecheck and both colour/message checks |
 
 Note: `npm run dev` serves `/en/`, `/hi/` and `/mr/`, but the bare `/` returns
@@ -117,6 +118,28 @@ in that same file rather than matching the strings raw.
 Dark mode follows the operating system until the reader presses the toggle,
 after which their choice is kept in `localStorage` and applied by a small
 inline script before the first paint, so there is no white flash.
+
+## Links into the web app
+
+Every link from this site into the web app is built by `lib/appLinks.ts`, and
+nothing else is allowed to construct one. It reads `NEXT_PUBLIC_APP_URL`.
+
+While that variable is **empty** — which it is today, because the app is not
+deployed — each app button becomes "Early access opening soon" and links to the
+Contact page in the visitor's own language. There is never a dead link and
+never a button that goes nowhere.
+
+When the app exists, set the variable, rebuild, and every button turns into a
+real link carrying the visitor's language: `{APP_URL}/signup?lang=hi` and so on,
+per section 7 of the brief. No page needs editing. Log in and Create a free
+account also appear in the header at that point; they are hidden while there is
+no account to make.
+
+The variable is read at **build** time, not in the browser — this is a static
+export, so a change needs a rebuild and a redeploy. A malformed value fails the
+build with a message saying why, rather than shipping a broken link.
+
+Copy `.env.example` to `.env.local` to set it locally. `.env*` is gitignored.
 
 ## Motion and 3D
 

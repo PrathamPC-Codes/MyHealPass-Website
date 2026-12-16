@@ -2,12 +2,14 @@ import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container} from '@/components/Container';
 import {ButtonLink} from '@/components/Button';
+import {AppLink} from '@/components/AppLink';
+import {isAppOpen} from '@/lib/appLinks';
 import {Thread} from '@/components/Thread';
 import {CyclingHeadline} from '@/components/hero/CyclingHeadline';
 import {HeroScene} from '@/components/hero/HeroScene';
 import {heroHeadlines} from '@/lib/headlines';
 import {Link} from '@/i18n/navigation';
-import {routing} from '@/i18n/routing';
+import {routing, type Locale} from '@/i18n/routing';
 
 export async function generateMetadata({
   params
@@ -26,11 +28,15 @@ export function generateStaticParams() {
 export default async function HomePage({
   params
 }: {
-  params: Promise<{locale: string}>;
+  // generateStaticParams only ever emits the three routing locales, so this is
+  // narrower than a bare string and lets the app links be type-checked.
+  params: Promise<{locale: Locale}>;
 }) {
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Home');
+  const tApp = await getTranslations('App');
+  const appOpen = isAppOpen();
   const headlines = heroHeadlines(locale);
 
   const can = [
@@ -63,11 +69,11 @@ export default async function HomePage({
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">
-                <ButtonLink href="/how-it-works" size="lg">
+                <AppLink target="report" locale={locale} size="lg">
+                  {tApp('report')}
+                </AppLink>
+                <ButtonLink href="/how-it-works" size="lg" variant="secondary">
                   {t('hero.primary')}
-                </ButtonLink>
-                <ButtonLink href="/roadmap" size="lg" variant="secondary">
-                  {t('hero.secondary')}
                 </ButtonLink>
               </div>
             </div>
@@ -192,8 +198,17 @@ export default async function HomePage({
               {t('cta.heading')}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-fg-muted">{t('cta.body')}</p>
-            <div className="mt-8">
-              <ButtonLink href="/contact" size="lg">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              {appOpen && (
+                <AppLink target="signup" locale={locale} size="lg">
+                  {tApp('signup')}
+                </AppLink>
+              )}
+              <ButtonLink
+                href="/contact"
+                size="lg"
+                variant={appOpen ? 'secondary' : 'primary'}
+              >
                 {t('cta.button')}
               </ButtonLink>
             </div>

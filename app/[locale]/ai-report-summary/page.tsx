@@ -3,6 +3,8 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import {Link} from '@/i18n/navigation';
+import {AppLink} from '@/components/AppLink';
+import type {Locale} from '@/i18n/routing';
 
 export async function generateMetadata({
   params
@@ -22,11 +24,12 @@ export async function generateMetadata({
 export default async function AiReportSummaryPage({
   params
 }: {
-  params: Promise<{locale: string}>;
+  params: Promise<{locale: Locale}>;
 }) {
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations('AiReportSummary');
+  const tApp = await getTranslations('App');
 
   const sections = [
     {title: t('whatTitle'), body: t('what')},
@@ -51,6 +54,12 @@ export default async function AiReportSummaryPage({
                 </p>
               </section>
             ))}
+
+            <div>
+              <AppLink target="report" locale={locale} size="lg">
+                {tApp('report')}
+              </AppLink>
+            </div>
           </div>
 
           <aside className="rounded-lg border border-border-strong p-7">

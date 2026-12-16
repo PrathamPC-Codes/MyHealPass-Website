@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# ...but the example, which holds no values, is meant to be in the repository.
+!.env.example
 
 # vercel
 .vercel

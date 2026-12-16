@@ -41,9 +41,18 @@ jobs:
 
       - name: Build static export
         run: npm run build
+        env:
+          # Empty on purpose until the app is deployed. The site then builds its
+          # "early access" state, which the link check below verifies.
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
 
       - name: Verify every page exported in every language
         run: npm run check:routes
 
       - name: Check performance budgets
         run: npm run check:bundle
+
+      - name: Check every link
+        run: npm run check:links
+        env:
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}

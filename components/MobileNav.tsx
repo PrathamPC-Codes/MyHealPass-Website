@@ -4,6 +4,7 @@ import {useEffect, useState} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link, usePathname} from '@/i18n/navigation';
 import {mainNav, footerNav, isCurrentPath} from '@/lib/nav';
+import {AppEntryMobile} from './AppEntry';
 
 export function MobileNav() {
   const t = useTranslations('Nav');
@@ -30,7 +31,7 @@ export function MobileNav() {
   ];
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -84,6 +85,8 @@ export function MobileNav() {
             );
           })}
         </ul>
+
+        <AppEntryMobile onNavigate={() => setOpen(false)} />
       </div>
     </div>
   );

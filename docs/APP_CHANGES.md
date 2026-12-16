@@ -37,6 +37,13 @@ Note that `NEXT_PUBLIC_APP_URL` is baked in when the site is built, because the
 site is a static export. When the app is deployed, the website needs a rebuild
 and redeploy — changing a setting alone will not do it.
 
+**Website side: done.** Every one of these links is now built by
+`lib/appLinks.ts` and nothing else constructs an app URL. Setting
+`NEXT_PUBLIC_APP_URL` and rebuilding is the whole switch-over — no page needs
+editing. A CI check (`npm run check:links`) proves it both ways: with the
+variable empty it fails if any `?lang=` link escapes, and with it set it fails
+if any app link strays from the four paths above or loses its `lang`.
+
 ### 2. `brand/tokens.json` has changed — please copy it across
 
 Version 2.0.0 to 3.0.0. Colour values are untouched; the additions are:

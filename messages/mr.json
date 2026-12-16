@@ -25,6 +25,14 @@
     "terms": "Terms of use",
     "medicalDisclaimer": "Medical disclaimer"
   },
+  "App": {
+    "signup": "Create a free account",
+    "signupShort": "Sign up",
+    "login": "Log in",
+    "report": "Get your report explained",
+    "book": "Book a consultation",
+    "comingSoon": "Early access opening soon"
+  },
   "Theme": {
     "toDark": "Switch to dark mode",
     "toLight": "Switch to light mode"

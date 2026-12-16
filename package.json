@@ -13,7 +13,8 @@
     "check": "npm run lint && npm run typecheck && npm run check:messages && npm run check:contrast",
     "check:routes": "node scripts/check-routes.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "check:built": "npm run check:routes && npm run check:bundle"
+    "check:built": "npm run check:routes && npm run check:bundle && npm run check:links",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
