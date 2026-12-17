@@ -9,7 +9,8 @@ type Size = 'md' | 'lg';
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
-  'transition-[background-color,border-color,color] duration-150 border';
+  'transition-[background-color,border-color,color,translate] duration-150 border ' +
+  'active:translate-y-px';
 
 const variants: Record<Variant, string> = {
   primary: 'bg-primary text-on-primary border-transparent hover:bg-primary-hover',

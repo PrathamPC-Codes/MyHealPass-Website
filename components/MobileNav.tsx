@@ -61,7 +61,12 @@ export function MobileNav() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-bg shadow-lg"
+        className={
+          'absolute inset-x-0 top-full border-b border-border bg-bg shadow-lg ' +
+          // The class is only present while the drawer is open, so the fade
+          // plays each time it is opened and never on the way out.
+          (open ? 'panel-enter' : '')
+        }
       >
         <ul className="px-5 py-3">
           {items.map((item) => {

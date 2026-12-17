@@ -251,6 +251,49 @@
     display: inline-flex;
   }
 
+  /*
+   * The header is sticky, so an anchor jump — the skip link, a link to a
+   * question on the FAQ page — would otherwise land the target underneath it.
+   */
+  :target {
+    scroll-margin-top: 5rem;
+  }
+
+  /* The mobile menu, which opens from under the header. Fade only, no slide. */
+  @keyframes panel-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .panel-enter {
+    animation: panel-enter var(--duration-fast) var(--ease-out);
+  }
+
+  /*
+   * An accordion answer slides open where the browser can animate to a keyword
+   * height, which needs both ::details-content and interpolate-size. Where
+   * either is missing the answer simply appears, exactly as it does today — the
+   * whole block is additive, and <details> keeps working either way.
+   */
+  @supports selector(::details-content) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--duration-base) var(--ease-out),
+        content-visibility var(--duration-base) allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
   :focus-visible {
     outline: 2px solid var(--role-ring);
     outline-offset: 2px;

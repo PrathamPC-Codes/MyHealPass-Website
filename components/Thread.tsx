@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useId, useRef} from 'react';
-import {THREAD} from '@/lib/motion';
+import {DURATION, GSAP_EASE, THREAD} from '@/lib/motion';
 
 type ThreadProps = {
   d: string;
@@ -106,8 +106,8 @@ export function Thread({
             {attr: {height: 0}},
             {
               attr: {height: vbHeight},
-              ease: 'none',
-              duration: onScroll ? undefined : 0.6,
+              ease: GSAP_EASE.linear,
+              duration: onScroll ? undefined : DURATION.slow,
               scrollTrigger
             }
           );
@@ -117,7 +117,12 @@ export function Thread({
         gsap.fromTo(
           path,
           {drawSVG: '0%'},
-          {drawSVG: '100%', ease: 'none', duration: onScroll ? undefined : 0.6, scrollTrigger}
+          {
+            drawSVG: '100%',
+            ease: GSAP_EASE.linear,
+            duration: onScroll ? undefined : DURATION.slow,
+            scrollTrigger
+          }
         );
       }, element);
     })();

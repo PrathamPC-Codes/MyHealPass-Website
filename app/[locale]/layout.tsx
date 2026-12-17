@@ -8,6 +8,8 @@ import {routing} from '@/i18n/routing';
 import {SiteHeader} from '@/components/SiteHeader';
 import {TranslationNotice} from '@/components/TranslationNotice';
 import {SiteFooter} from '@/components/SiteFooter';
+import {PageTransition} from '@/components/PageTransition';
+import {RevealRoot} from '@/components/Reveal';
 import {THEME_STORAGE_KEY} from '@/lib/theme';
 import '../globals.css';
 
@@ -87,9 +89,10 @@ export default async function LocaleLayout({
           <TranslationNotice />
           <SiteHeader />
           <main id="main" className="flex-1">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
           <SiteFooter />
+          <RevealRoot />
         </NextIntlClientProvider>
       </body>
     </html>

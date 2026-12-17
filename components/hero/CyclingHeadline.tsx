@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef} from 'react';
+import {DURATION, GSAP_EASE} from '@/lib/motion';
 
 export type HeadlineVariant = {lang: string; text: string};
 
@@ -84,9 +85,9 @@ export function CyclingHeadline({
         gsap.to(split.words, {
           opacity: 0,
           y: -6,
-          duration: 0.15,
+          duration: DURATION.fast,
           stagger: 0.015,
-          ease: 'power2.in',
+          ease: GSAP_EASE.inOut,
           onComplete: () => {
             clearSplit();
             if (cancelled) return;
@@ -99,9 +100,9 @@ export function CyclingHeadline({
             gsap.from(split.words, {
               opacity: 0,
               y: 8,
-              duration: 0.3,
+              duration: DURATION.base,
               stagger: 0.025,
-              ease: 'power2.out',
+              ease: GSAP_EASE.out,
               onComplete: clearSplit
             });
           }

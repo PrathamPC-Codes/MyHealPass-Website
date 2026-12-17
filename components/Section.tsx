@@ -30,7 +30,10 @@ export function SectionHeading({
   centered?: boolean;
 }) {
   return (
-    <div className={centered ? 'mx-auto max-w-prose text-center' : 'max-w-prose'}>
+    <div
+      data-reveal
+      className={centered ? 'mx-auto max-w-prose text-center' : 'max-w-prose'}
+    >
       {eyebrow ? (
         <p className="text-sm font-semibold uppercase tracking-wider text-primary">
           {eyebrow}

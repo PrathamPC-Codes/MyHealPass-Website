@@ -8,7 +8,9 @@ const base =
   // outline-color is left out of the transition on purpose: the focus ring has
   // to appear the instant a key is pressed, not fade in.
   'inline-flex items-center justify-center gap-2 rounded-md font-semibold ' +
-  'transition-[background-color,border-color,color] duration-150 ' +
+  'transition-[background-color,border-color,color,translate] duration-150 ' +
+  // A press moves the button one pixel down and the finger feels answered.
+  'active:translate-y-px ' +
   'border disabled:opacity-50 disabled:pointer-events-none';
 
 const variants: Record<Variant, string> = {

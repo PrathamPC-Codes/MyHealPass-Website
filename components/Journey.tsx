@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {DURATION, GSAP_EASE} from '@/lib/motion';
 import {Thread} from './Thread';
 
 export type JourneyStage = {
@@ -72,8 +73,8 @@ export function Journey({stages}: {stages: JourneyStage[]}) {
 
           gsap.to(marker, {
             top: badgeBox.top - listTop + badgeBox.height / 2,
-            duration: 0.45,
-            ease: 'power2.out',
+            duration: DURATION.base,
+            ease: GSAP_EASE.out,
             overwrite: true
           });
         };

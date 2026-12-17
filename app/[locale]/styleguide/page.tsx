@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {setRequestLocale} from 'next-intl/server';
 import tokens from '@/brand/tokens.json';
 import {Thread} from '@/components/Thread';
+import {GSAP_EASE} from '@/lib/motion';
 
 export const metadata: Metadata = {
   title: 'Design system — MyHealPass',
@@ -319,7 +320,7 @@ export default async function StyleguidePage({
 
         <Section
           title="Motion"
-          description="Three durations and two curves, from brand/tokens.json. Nothing in the site may invent its own. Hover a swatch to see its duration."
+          description="Three durations and three curves, from brand/tokens.json. Nothing in the site may invent its own, and npm run check:motion fails the build if anything tries. Hover a swatch to see its duration."
         >
           <div className="flex flex-wrap gap-4">
             {Object.entries(tokens.motion.duration).map(([name, value]) => (
@@ -344,7 +345,15 @@ export default async function StyleguidePage({
               .map(([name, value]) => (
                 <div key={name} className="contents">
                   <dt className="font-semibold">{name}</dt>
-                  <dd className="font-mono text-xs text-fg-muted">{value}</dd>
+                  <dd className="font-mono text-xs text-fg-muted">
+                    {value}
+                    {name in GSAP_EASE ? (
+                      <span>
+                        {' · gsap '}
+                        {GSAP_EASE[name as keyof typeof GSAP_EASE]}
+                      </span>
+                    ) : null}
+                  </dd>
                 </div>
               ))}
           </dl>

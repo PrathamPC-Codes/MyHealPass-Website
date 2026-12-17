@@ -42,6 +42,9 @@ jobs:
       - name: Check colour class names
         run: npm run check:classes
 
+      - name: Check motion tokens
+        run: npm run check:motion
+
       - name: Build static export
         run: npm run build
         env:

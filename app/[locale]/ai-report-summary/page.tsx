@@ -68,7 +68,7 @@ export default async function AiReportSummaryPage({
             <h2 className="font-display text-xl font-semibold tracking-tight">
               {t('limitsTitle')}
             </h2>
-            <ul className="mt-5 space-y-5">
+            <ul data-reveal-group className="mt-5 space-y-5">
               {[t('limitA'), t('limitB'), t('limitC')].map((limit) => (
                 <li key={limit} className="flex gap-3.5">
                   <span

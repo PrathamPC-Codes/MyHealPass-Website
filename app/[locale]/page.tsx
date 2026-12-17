@@ -90,14 +90,14 @@ export default async function HomePage({
       */}
       <section className="border-t border-border py-20">
         <Container>
-          <div className="max-w-prose">
+          <div data-reveal className="max-w-prose">
             <h2 className="font-display text-display-sm font-semibold tracking-tight text-balance">
               {t('can.title')}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-fg-muted">{t('can.body')}</p>
           </div>
 
-          <ol className="relative mt-14 space-y-14">
+          <ol data-reveal-group className="relative mt-14 space-y-14">
             {/* The thread, drawn as the list is scrolled past. Decorative. */}
             <Thread
               viewBox="0 0 2 100"
@@ -136,14 +136,14 @@ export default async function HomePage({
       {/* How to start */}
       <section className="border-t border-border bg-surface py-20">
         <Container>
-          <div className="max-w-prose">
+          <div data-reveal className="max-w-prose">
             <h2 className="font-display text-display-sm font-semibold tracking-tight">
               {t('steps.title')}
             </h2>
             <p className="mt-4 text-lg text-fg-muted">{t('steps.body')}</p>
           </div>
 
-          <ol className="mt-12 grid gap-10 sm:grid-cols-3">
+          <ol data-reveal-group className="mt-12 grid gap-10 sm:grid-cols-3">
             {['a', 'b', 'c'].map((key, index) => (
               <li key={key}>
                 <p
@@ -171,7 +171,7 @@ export default async function HomePage({
       */}
       <section className="border-t border-border py-20">
         <Container>
-          <div className="rounded-lg border border-border-strong p-8 sm:p-10">
+          <div data-reveal className="rounded-lg border border-border-strong p-8 sm:p-10">
             <h2 className="font-display text-2xl font-semibold tracking-tight">
               {t('limits.title')}
             </h2>
@@ -193,7 +193,7 @@ export default async function HomePage({
       {/* Early access */}
       <section className="border-t border-border bg-surface py-20">
         <Container>
-          <div className="max-w-prose">
+          <div data-reveal className="max-w-prose">
             <h2 className="font-display text-display-sm font-semibold tracking-tight text-balance">
               {t('cta.heading')}
             </h2>

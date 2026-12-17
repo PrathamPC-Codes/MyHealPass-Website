@@ -36,7 +36,7 @@ export function AppEntry({className}: {className?: string}) {
       </a>
       <a
         href={signup.href}
-        className="inline-flex items-center justify-center whitespace-nowrap rounded-md border border-transparent bg-primary px-3.5 py-2 text-sm font-semibold text-on-primary transition-colors duration-150 hover:bg-primary-hover"
+        className="inline-flex items-center justify-center whitespace-nowrap rounded-md border border-transparent bg-primary px-3.5 py-2 text-sm font-semibold text-on-primary transition-[background-color,translate] duration-150 hover:bg-primary-hover active:translate-y-px"
       >
         {t('signupShort')}
       </a>

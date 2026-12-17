@@ -30,7 +30,7 @@ export default async function RoadmapPage({
       <PageHeader title={t('title')} intro={t('intro')} />
 
       <Container className="py-16 sm:py-20">
-        <ol className="relative space-y-14">
+        <ol data-reveal-group className="relative space-y-14">
           {phases.map((phase, index) => {
             const now = t(`phases.${phase}.status`) === 'now';
             const last = index === phases.length - 1;

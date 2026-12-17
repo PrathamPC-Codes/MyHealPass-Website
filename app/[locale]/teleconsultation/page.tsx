@@ -37,7 +37,7 @@ export default async function TeleconsultationPage({
             <h2 className="font-display text-2xl font-semibold tracking-tight">
               {t('howTitle')}
             </h2>
-            <ol className="mt-6 space-y-6">
+            <ol data-reveal-group className="mt-6 space-y-6">
               {[t('howA'), t('howB'), t('howC')].map((step, index) => (
                 <li key={step} className="flex gap-4">
                   <span
@@ -83,7 +83,7 @@ export default async function TeleconsultationPage({
           <ConsultTime />
         </div>
 
-        <div className="mt-16 grid gap-6 border-t border-border pt-12 sm:grid-cols-2">
+        <div data-reveal-group className="mt-16 grid gap-6 border-t border-border pt-12 sm:grid-cols-2">
           {[
             {title: t('notPrescriptionTitle'), body: t('notPrescription')},
             {title: t('feeTitle'), body: t('fee')}

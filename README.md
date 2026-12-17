@@ -5,9 +5,9 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0**–**W8** are complete: setup, design system, layout shell, home
-layout, inner pages, creative direction, real English content, app links and the
-signature interactions.
+Milestones **W0**–**W9** are complete: setup, design system, layout shell, home
+layout, inner pages, creative direction, real English content, app links, the
+signature interactions and the motion polish.
 
 English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
 Marathi deliberately carry the English text for now — translation is milestone
@@ -60,11 +60,13 @@ Pages that exist today, in all three languages:
 | `npm run typecheck` | TypeScript, no emit |
 | `npm run check:messages` | Fail if the three translation files disagree |
 | `npm run check:contrast` | Fail if any colour pair drops below WCAG AA |
+| `npm run check:classes` | Fail if a colour utility names a token that does not exist |
+| `npm run check:motion` | Fail on a duration or easing that is not one of the tokens |
 | `npm run check:routes` | Fail if the build is missing a page (needs `out/`) |
 | `npm run check:bundle` | Fail if a route's JavaScript goes over budget (needs `out/`) |
 | `npm run check:links` | Fail on a dead link, or an app link that breaks the contract (needs `out/`) |
 | `npm run check:built` | All three of the above, after a build |
-| `npm run check` | Lint, typecheck and both colour/message checks |
+| `npm run check` | Lint, typecheck, messages, contrast, colour classes and motion |
 
 Note: `npm run dev` serves `/en/`, `/hi/` and `/mr/`, but the bare `/` returns
 404 there. The dev server does not serve `public/index.html` at the root the way
@@ -176,9 +178,13 @@ Copy `.env.example` to `.env.local` to set it locally. `.env*` is gitignored.
 GSAP's plugins stopped being paid add-ons in 2025, and three and R3F are MIT.
 
 Durations and easings live in `brand/tokens.json` under `motion`, mirrored into
-`--duration-*` and `--ease-*`. Nothing may invent its own.
+`--duration-*` and `--ease-*` for CSS and into `DURATION`, `EASE` and
+`GSAP_EASE` in `lib/motion.ts` for everything else. Nothing may invent its own,
+and `npm run check:motion` fails the build if anything tries: three durations
+(150 / 300 / 600 ms) and three curves (`out`, `inOut`, `linear`, the last only
+for animation the scroll drives).
 
-Three rules the code holds to, each for a concrete reason:
+Five rules the code holds to, each for a concrete reason:
 
 - **GSAP is imported inside effects, never at module scope.** It is 45 KB
   gzipped with its plugins; importing it normally puts that in the first
@@ -190,6 +196,22 @@ Three rules the code holds to, each for a concrete reason:
   in the HTML from the start. Rendering pauses off-screen and on a hidden tab.
 - **Devanagari is only ever split by word.** Splitting Hindi or Marathi per
   character breaks conjuncts and detaches vowel signs.
+- **A section reveal never hides anything the visitor can see.** `RevealRoot`
+  measures every candidate when GSAP has finished loading and leaves alone
+  anything whose top edge is already inside the window. A reader who arrives
+  mid-page, or who scrolls faster than the chunk downloads, never watches text
+  fade in — only blocks that were below the fold move. Sections opt in with a
+  plain attribute, `data-reveal` or `data-reveal-group`, so a page pays no extra
+  JavaScript for them.
+- **The page cross-fade never runs on the first load.** An element at opacity 0
+  is not a candidate for the Largest Contentful Paint, so fading a page in on
+  arrival postpones LCP by the length of the fade. Only a page the visitor
+  navigated to fades, and it is done with the browser's own animation API, so
+  it costs nothing to download.
+
+With reduced motion every one of these switches off: no reveals are wired up at
+all, pages swap instantly, and because the HTML is rendered fully visible, the
+reader loses nothing.
 
 The cycling headline is `aria-hidden` with a fixed `sr-only` copy beside it, so
 a screen reader is never fed a headline that changes every few seconds.
@@ -206,6 +228,13 @@ visible. Closing it means removing the remaining client components (theme
 toggle, language switcher, mobile menu), which is milestone W12.
 
 The lazily loaded 3D chunk is about 237 KB gzipped, inside its 250 KB budget.
+
+Measured on a throttled mid-range Android profile (412x915, CPU slowed to a
+quarter, 4G latency), serving the built site from a local server: LCP 0.67 s to
+0.72 s, and scrolling the whole of the home page, how-it-works, report summary
+and roadmap holds 60 fps with no late frames. Loading still costs a handful of
+long tasks (worst 181 ms on the home page, during hydration), which is the
+App Router bundle rather than the motion, and is what W12 is for.
 
 ## Design tokens
 

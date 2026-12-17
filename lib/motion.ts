@@ -15,10 +15,29 @@ export const DURATION = {
   slow: 0.6
 } as const;
 
-/** The same two curves as the CSS tokens, in GSAP's control-point form. */
+/** The two curves, in the form CSS takes. Mirrors the --ease-* tokens. */
 export const EASE = {
   out: 'cubic-bezier(0.22, 1, 0.36, 1)',
   inOut: 'cubic-bezier(0.65, 0, 0.35, 1)'
+} as const;
+
+/**
+ * The same two curves again, in the names GSAP understands.
+ *
+ * GSAP cannot read a cubic-bezier() string without the CustomEase plugin, which
+ * is another download. It does not need to: the two CSS tokens above are the
+ * published cubic-bezier forms of easeOutQuint and easeInOutCubic, which GSAP
+ * calls power4.out and power2.inOut. So the stylesheet and the tweens really do
+ * share two curves rather than two that merely look alike.
+ *
+ * `linear` is the third and last curve, and it is only for animation scrubbed
+ * by the scroll — there the visitor's own scrolling is the curve, and easing on
+ * top of it would fight them.
+ */
+export const GSAP_EASE = {
+  out: 'power4.out',
+  inOut: 'power2.inOut',
+  linear: 'none'
 } as const;
 
 /** Standard scroll reveal: fade plus a small upward move. No bounce, no spin. */
