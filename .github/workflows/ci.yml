@@ -39,6 +39,9 @@ jobs:
       - name: Check colour contrast
         run: npm run check:contrast
 
+      - name: Check colour class names
+        run: npm run check:classes
+
       - name: Build static export
         run: npm run build
         env:

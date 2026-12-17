@@ -10,11 +10,12 @@
     "typecheck": "tsc --noEmit",
     "check:messages": "node scripts/check-messages.mjs",
     "check:contrast": "node scripts/check-contrast.mjs brand/tokens.json",
-    "check": "npm run lint && npm run typecheck && npm run check:messages && npm run check:contrast",
+    "check": "npm run lint && npm run typecheck && npm run check:messages && npm run check:contrast && npm run check:classes",
     "check:routes": "node scripts/check-routes.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
     "check:built": "npm run check:routes && npm run check:bundle && npm run check:links",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "check:classes": "node scripts/check-classes.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

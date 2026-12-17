@@ -54,6 +54,17 @@ Version 2.0.0 to 3.0.0. Colour values are untouched; the additions are:
 
 Section 7 of the brief asks that this file stay identical in both repositories.
 
+### 3. Example report explanations — please read and approve
+
+`lib/sampleReport.ts` holds the example report shown on the Report summary
+page, with six explained terms in English, Hindi and Marathi.
+
+Section 2 of the brief says the demo explanations must be approved by you
+before they ship. They are written to define a word, never to interpret a
+result, and the patient and laboratory are invented. The Hindi and Marathi
+wording still needs the native-speaker health review the brief requires before
+launch.
+
 ## Done
 
 _None yet._

@@ -5,8 +5,9 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0**–**W7** are complete: setup, design system, layout shell, home
-layout, inner pages, creative direction, real English content and app links.
+Milestones **W0**–**W8** are complete: setup, design system, layout shell, home
+layout, inner pages, creative direction, real English content, app links and the
+signature interactions.
 
 English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
 Marathi deliberately carry the English text for now — translation is milestone
@@ -118,6 +119,33 @@ in that same file rather than matching the strings raw.
 Dark mode follows the operating system until the reader presses the toggle,
 after which their choice is kept in `localStorage` and applied by a small
 inline script before the first paint, so there is no white flash.
+
+## The three interactions
+
+Each one had to work with a tap, a keyboard and reduced motion before it
+counted as done.
+
+**The journey** (`/how-it-works/`). A marker travels down the thread as you
+scroll and the stage you have reached comes forward. It does not pin the page
+or touch the scroll position — the marker follows the reader, never the other
+way round. Below the small breakpoint, and under reduced motion, it is the
+plain numbered list the server rendered, with every stage at full contrast.
+
+**The report explorer** (`/ai-report-summary/`). An invented report with some
+of its words explained. Each explainable word is a real button, so a tap, a
+mouse, hover and the Tab key all reach it; the panel is a live region, so a
+screen reader hears the explanation change. Its language switch is independent
+of the page's language — an English reader can press हिन्दी to see what a
+relative would be shown. No AI runs on the website: the text is written,
+reviewed and shipped with the page. Content lives in `lib/sampleReport.ts`.
+
+**The consultation clock** (`/teleconsultation/`). Example slots on an Indian
+clock, converted to the visitor's own. The conversion is a real calculation
+done by the browser from IANA time zones, so half-hour offsets, daylight
+saving and date rollovers are all correct; the Indian instant is found by
+probing `Intl` rather than by assuming +05:30. The visitor's country is
+pre-selected from their browser's own time zone — no location prompt, nothing
+sent anywhere.
 
 ## Links into the web app
 

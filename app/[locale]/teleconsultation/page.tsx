@@ -3,6 +3,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import {AppLink} from '@/components/AppLink';
+import {ConsultTime} from '@/components/ConsultTime';
 import type {Locale} from '@/i18n/routing';
 
 export async function generateMetadata({
@@ -69,9 +70,21 @@ export default async function TeleconsultationPage({
           </section>
         </div>
 
-        <div className="mt-16 grid gap-6 border-t border-border pt-12 sm:grid-cols-3">
+        <div className="mt-16 grid gap-12 border-t border-border pt-12 lg:grid-cols-2">
+          <section>
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
+              {t('helperTitle')}
+            </h2>
+            <p className="mt-3 max-w-prose text-lg leading-relaxed text-fg-muted">
+              {t('time')}
+            </p>
+          </section>
+
+          <ConsultTime />
+        </div>
+
+        <div className="mt-16 grid gap-6 border-t border-border pt-12 sm:grid-cols-2">
           {[
-            {title: t('timeTitle'), body: t('time')},
             {title: t('notPrescriptionTitle'), body: t('notPrescription')},
             {title: t('feeTitle'), body: t('fee')}
           ].map((block) => (

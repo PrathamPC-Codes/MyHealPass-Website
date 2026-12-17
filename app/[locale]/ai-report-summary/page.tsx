@@ -4,6 +4,7 @@ import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import {Link} from '@/i18n/navigation';
 import {AppLink} from '@/components/AppLink';
+import {ReportExplorer} from '@/components/ReportExplorer';
 import type {Locale} from '@/i18n/routing';
 
 export async function generateMetadata({
@@ -17,9 +18,10 @@ export async function generateMetadata({
 }
 
 /**
- * The sample report explorer described in the brief is milestone W8, and it
- * needs example explanations approved by a pharmacist before it can ship. This
- * page carries the factual description until then, with no invented example.
+ * What the report summary does, and an example of it.
+ *
+ * The example report is invented and labelled as such; its explanations
+ * define words rather than interpret anyone's results.
  */
 export default async function AiReportSummaryPage({
   params
@@ -85,6 +87,19 @@ export default async function AiReportSummaryPage({
             </Link>
           </aside>
         </div>
+
+        <section className="mt-20 border-t border-border pt-14">
+          <h2 className="font-display text-2xl font-semibold tracking-tight">
+            {t('explorer.title')}
+          </h2>
+          <p className="mt-3 max-w-prose text-lg leading-relaxed text-fg-muted">
+            {t('explorer.intro')}
+          </p>
+
+          <div className="mt-8 max-w-3xl">
+            <ReportExplorer />
+          </div>
+        </section>
       </Container>
     </>
   );

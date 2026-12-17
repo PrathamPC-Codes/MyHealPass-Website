@@ -175,7 +175,20 @@
     "limitA": "It explains your report. It does not diagnose you and it is not medical advice. Decisions about your treatment belong to you and your doctor.",
     "limitB": "It reads written reports — a PDF with selectable text, or text you paste. It cannot read scanned images, photographs of a report, or DICOM scans.",
     "limitC": "Answers come only from your own report. If something is not in the report, it will say so rather than guess.",
-    "disclaimerLink": "Read the medical disclaimer"
+    "disclaimerLink": "Read the medical disclaimer",
+    "explorer": {
+      "title": "An example, explained",
+      "intro": "This is a made-up report for a patient who does not exist. Choose any underlined word to see what it means.",
+      "exampleBadge": "Example",
+      "langLabel": "Language of the explanation",
+      "instruction": "Underlined words can be explained. Select one with a tap, a mouse or the Tab key.",
+      "tableCaption": "An example laboratory report: test, result and reference range",
+      "test": "Test",
+      "result": "Result",
+      "range": "Reference range",
+      "empty": "Choose an underlined word and its explanation appears here.",
+      "disclaimer": "This report is invented and the patient is not real. These explanations say what a word means. They are not a diagnosis, not advice, and say nothing about anyone's own results — only the doctor treating you can do that."
+    }
   },
   "Teleconsultation": {
     "title": "Online consultations",
@@ -193,7 +206,31 @@
     "notPrescriptionTitle": "A written opinion, not a prescription",
     "notPrescription": "A consultation gives you a specialist's written opinion. It is not a prescription, and it does not replace the doctor treating you where you live.",
     "feeTitle": "Fees",
-    "fee": "MyHealPass is free to use during early access. If a consultation has a fee, you see it before you book — never afterwards."
+    "fee": "MyHealPass is free to use during early access. If a consultation has a fee, you see it before you book — never afterwards.",
+    "helperTitle": "What time would that be for you?",
+    "helper": {
+      "label": "Where will you be joining from?",
+      "placeholder": "Choose a country",
+      "prompt": "Choose a country and these example times will be converted to your own clock.",
+      "caption": "Example consultation times, in India and where you are",
+      "inIndia": "In India",
+      "whereYouAre": "Where you are",
+      "nextDay": "the next day",
+      "previousDay": "the day before",
+      "note": "These are examples of when a clinic might offer a slot, not a published timetable. The conversion is worked out by your own browser, so it is correct for daylight saving. If your country has more than one time zone, check your own clock."
+    },
+    "regions": {
+      "kenya": "Kenya",
+      "nigeria": "Nigeria",
+      "ethiopia": "Ethiopia",
+      "bangladesh": "Bangladesh",
+      "iraq": "Iraq",
+      "uzbekistan": "Uzbekistan",
+      "uae": "United Arab Emirates",
+      "oman": "Oman",
+      "uk": "United Kingdom",
+      "usEast": "United States (Eastern)"
+    }
   },
   "Roadmap": {
     "title": "What is coming",
