@@ -23,7 +23,18 @@ export default async function RoadmapPage({
   setRequestLocale(locale);
   const t = await getTranslations('Roadmap');
 
-  const phases = ['one', 'two', 'three'] as const;
+  /*
+   * Which phase is live is a fact about the product, so it is written here and
+   * not in the message catalogues. It used to be read from a `status` key whose
+   * value had to stay the literal string "now" — which meant a translator doing
+   * exactly the right thing, putting it into Hindi, would silently turn every
+   * "Now" badge into "Coming" with nothing failing.
+   */
+  const phases = [
+    {key: 'one', now: true},
+    {key: 'two', now: false},
+    {key: 'three', now: false}
+  ] as const;
 
   return (
     <>
@@ -31,11 +42,10 @@ export default async function RoadmapPage({
 
       <Container className="py-16 sm:py-20">
         <ol data-reveal-group className="relative space-y-14">
-          {phases.map((phase, index) => {
-            const now = t(`phases.${phase}.status`) === 'now';
+          {phases.map(({key, now}, index) => {
             const last = index === phases.length - 1;
             return (
-              <li key={phase} className="relative sm:pl-16">
+              <li key={key} className="relative sm:pl-16">
                 <span
                   aria-hidden="true"
                   className={
@@ -63,7 +73,7 @@ export default async function RoadmapPage({
                 )}
                 <div className="flex flex-wrap items-center gap-3">
                   <h2 className="font-display text-2xl font-semibold tracking-tight">
-                    {t(`phases.${phase}.name`)}
+                    {t(`phases.${key}.name`)}
                   </h2>
                   <span
                     className={
@@ -77,7 +87,7 @@ export default async function RoadmapPage({
                   </span>
                 </div>
                 <p className="mt-3 max-w-prose text-lg leading-relaxed text-fg-muted">
-                  {t(`phases.${phase}.body`)}
+                  {t(`phases.${key}.body`)}
                 </p>
               </li>
             );

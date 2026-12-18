@@ -4,7 +4,8 @@
     "translated": "yes"
   },
   "Translation": {
-    "notice": "This page is not yet available in your language. It is shown in English for now."
+    "notice": "This page is not yet available in your language. It is shown in English for now.",
+    "reviewNotice": "This translation is new and still being checked. If anything reads oddly, the English page is the one to trust for now."
   },
   "Nav": {
     "home": "MyHealPass home",
@@ -240,17 +241,14 @@
     "phases": {
       "one": {
         "name": "Phase 1",
-        "status": "now",
         "body": "AI report summaries and questions in English, Hindi and Marathi. Teleconsultation booking with automatic Google Meet links."
       },
       "two": {
         "name": "Phase 2",
-        "status": "coming",
         "body": "A price reality score and transparent quotes. A live dashboard for your family. A journey tracker covering visa, flight, stay, treatment and aftercare."
       },
       "three": {
         "name": "Phase 3",
-        "status": "coming",
         "body": "Android and iOS apps. Aftercare and medication follow-up. More languages."
       }
     },

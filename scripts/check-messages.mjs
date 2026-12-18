@@ -59,16 +59,40 @@ const values = (locale) => {
   return out;
 };
 
+/**
+ * Keys that are the same in every language on purpose, and why.
+ *
+ * Everything not on this list has to differ from English in Hindi and Marathi,
+ * and the check fails if it does not. Before W10 this was only counted and
+ * printed; now that the catalogues are translated, an untranslated string is a
+ * bug — most likely a new English key added later and never carried across.
+ */
+const SHARED = new Map([
+  ['Footer.copyright', 'a brand name and a year'],
+  ['Home.hero.headingCycle.en', 'the cycling headline: every catalogue holds all three languages'],
+  ['Home.hero.headingCycle.hi', 'the cycling headline: every catalogue holds all three languages'],
+  ['Home.hero.headingCycle.mr', 'the cycling headline: every catalogue holds all three languages']
+]);
+
 const base = values(reference);
+const total = Object.keys(base).length;
+
 for (const locale of locales.filter((l) => l !== reference)) {
   const theirs = values(locale);
   const same = Object.keys(base).filter((key) => theirs[key] === base[key]);
-  const done = Object.keys(base).length - same.length;
-  const pct = Math.round((done / Object.keys(base).length) * 100);
+  const untranslated = same.filter((key) => !SHARED.has(key));
+  const done = total - same.length;
+
   console.log(
-    `${locale}.json — ${done}/${Object.keys(base).length} strings translated (${pct}%), ` +
-      `${same.length} still showing English`
+    `${locale}.json — ${done} of ${total} strings in ${locale}, ` +
+      `${SHARED.size} shared with English on purpose` +
+      (untranslated.length > 0 ? `, ${untranslated.length} still in English` : '')
   );
+
+  for (const key of untranslated) {
+    console.error(`  ${locale}: ${key} is still the English string`);
+    failed = true;
+  }
 }
 
 if (failed) process.exit(1);

@@ -310,3 +310,27 @@
     }
   }
 }
+
+/*
+ * Devanagari and letter-spacing.
+ *
+ * Tracking is a Latin convention: tightening a headline or opening out a small
+ * uppercase label works because Latin letters are discrete shapes sitting in a
+ * row. Devanagari is not written that way. Letters hang from a headstroke and
+ * join into clusters, so adding or removing space between them makes a word
+ * look spelled out rather than written — and the site's eyebrow labels, which
+ * are `uppercase tracking-wider`, get neither benefit: uppercase does nothing
+ * to Devanagari at all.
+ *
+ * `*:lang(hi)` matches by the element's own language, so an English fragment
+ * deliberately marked `lang="en"` inside a Hindi page — the example report, a
+ * brand name — keeps its own tracking.
+ *
+ * This sits outside @layer on purpose. Tailwind's utilities live in a later
+ * layer than @layer base, and layer order beats specificity, so a rule in base
+ * could never override `tracking-tight`.
+ */
+*:lang(hi),
+*:lang(mr) {
+  letter-spacing: normal;
+}

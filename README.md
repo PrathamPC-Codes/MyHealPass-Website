@@ -5,13 +5,18 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0**–**W9** are complete: setup, design system, layout shell, home
+Milestones **W0**–**W10** are complete: setup, design system, layout shell, home
 layout, inner pages, creative direction, real English content, app links, the
-signature interactions and the motion polish.
+signature interactions, the motion polish and the Hindi and Marathi
+translations.
 
 English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
-Marathi deliberately carry the English text for now — translation is milestone
-W10 — and those pages say so at the top.
+Marathi are now translated in full — all 251 strings, plus the example report's
+explanations — and are **waiting on the native-speaker review of the health
+wording** that the brief requires before launch. Until that happens,
+`Meta.translated` is `review` in both catalogues and every Hindi and Marathi
+page says so in one line at the top. `docs/TRANSLATION_REVIEW.md` is the review
+sheet.
 
 Pages that exist today, in all three languages:
 
@@ -58,7 +63,7 @@ Pages that exist today, in all three languages:
 | `npm start` | Serve the built `out/` folder locally (downloads `serve` on first run) |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
-| `npm run check:messages` | Fail if the three translation files disagree |
+| `npm run check:messages` | Fail if the three catalogues disagree, or a string is still in English |
 | `npm run check:contrast` | Fail if any colour pair drops below WCAG AA |
 | `npm run check:classes` | Fail if a colour utility names a token that does not exist |
 | `npm run check:motion` | Fail on a duration or easing that is not one of the tokens |
@@ -98,6 +103,35 @@ belt-and-braces fallbacks that both lead to the same place:
 Translations live in `messages/en.json`, `messages/hi.json` and
 `messages/mr.json`. Adding a language means adding a file there and listing the
 locale in `i18n/routing.ts`.
+
+## Hindi and Marathi
+
+Three things make the difference between a translated site and one that merely
+contains translated strings.
+
+**Nothing may quietly fall back to English.** `npm run check:messages` fails if
+a Hindi or Marathi string is byte-identical to its English original, except for
+four keys that are shared on purpose and listed with their reason in the script.
+A new English key added later and never carried across now breaks the build
+instead of appearing as English on a Hindi page.
+
+**Devanagari is never split into characters.** The cycling headline runs
+SplitText with `type: 'words'`, because splitting per character tears conjuncts
+apart and detaches vowel signs — `समझें` becomes four pieces that are not
+letters. The W10 test watches a full cycle of the headline and asserts that no
+fragment begins with a combining mark, that no fragment is a single Devanagari
+character, and that the fragments always rejoin into exactly the headline.
+
+**Logic never lives in a message catalogue.** The roadmap used to decide which
+phase was live by comparing a `status` string from the catalogue against the
+literal `"now"` — so a translator doing exactly the right thing, putting it into
+Hindi, would have turned every "Now" badge into "Coming" with nothing failing.
+Which phase is live is now a fact in the page.
+
+Devanagari also sets taller: `:lang(hi)` and `:lang(mr)` get extra leading in
+`app/globals.css` so matras and conjuncts do not collide. The test checks six
+pages in both languages at 390, 768, 1024 and 1280 px for overflow and clipping,
+and checks that the header still fits on one line in all three languages.
 
 ## Layout
 

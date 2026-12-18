@@ -61,9 +61,27 @@ page, with six explained terms in English, Hindi and Marathi.
 
 Section 2 of the brief says the demo explanations must be approved by you
 before they ship. They are written to define a word, never to interpret a
-result, and the patient and laboratory are invented. The Hindi and Marathi
-wording still needs the native-speaker health review the brief requires before
-launch.
+result, and the patient and laboratory are invented.
+
+### 4. Hindi and Marathi are translated and waiting on your review
+
+All 251 strings are now in Hindi and Marathi, and the example report's six
+explanations are in all three languages. The brief requires a native speaker to
+check the health wording before launch, so until you do:
+
+- `Meta.translated` is `review` in `messages/hi.json` and `messages/mr.json`;
+- every Hindi and Marathi page carries one line at the top saying the
+  translation is still being checked.
+
+`docs/TRANSLATION_REVIEW.md` is the review itself: the twenty health-critical
+strings side by side in all three languages, and the eleven wording choices
+worth a second opinion. Setting both flags to `yes` is the entire sign-off.
+
+**If the app repository uses the same wording** for anything medical — the
+"not a diagnosis" and "not a prescription" lines especially — it is worth
+copying the approved Hindi and Marathi from `messages/hi.json` and
+`messages/mr.json` rather than translating twice and ending up with two
+different promises in the same product.
 
 ## Done
 
