@@ -11,6 +11,7 @@ import {SiteFooter} from '@/components/SiteFooter';
 import {PageTransition} from '@/components/PageTransition';
 import {RevealRoot} from '@/components/Reveal';
 import {THEME_STORAGE_KEY} from '@/lib/theme';
+import {hasSiteUrl, SITE_URL} from '@/lib/site';
 import '../globals.css';
 
 // One family covers Latin and Devanagari, so Hindi and Marathi share the Latin
@@ -35,9 +36,18 @@ const eczar = Eczar({
   display: 'swap'
 });
 
+/*
+ * Only the fallback title lives here. Every page builds its own canonical,
+ * language links and social tags through pageMetadata() in lib/seo.ts.
+ *
+ * metadataBase is what Next.js resolves a relative metadata URL against. All
+ * of ours are already absolute, so it changes nothing today; it is set because
+ * the moment one is not, the alternative to a base is a silently relative
+ * og:image, which no messaging app can fetch.
+ */
 export const metadata: Metadata = {
-  title: 'MyHealPass'
-  // Descriptions, Open Graph and canonical URLs are milestone W7.
+  title: 'MyHealPass',
+  ...(hasSiteUrl ? {metadataBase: new URL(SITE_URL)} : {})
 };
 
 // Tells the static export which locales to build. Without this, only the

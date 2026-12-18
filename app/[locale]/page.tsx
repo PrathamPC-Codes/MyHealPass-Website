@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {pageMetadata} from '@/lib/seo';
 import {Container} from '@/components/Container';
 import {ButtonLink} from '@/components/Button';
 import {AppLink} from '@/components/AppLink';
@@ -10,6 +11,8 @@ import {HeroScene} from '@/components/hero/HeroScene';
 import {heroHeadlines} from '@/lib/headlines';
 import {Link} from '@/i18n/navigation';
 import {routing, type Locale} from '@/i18n/routing';
+import {JsonLd} from '@/components/JsonLd';
+import {organizationSchema} from '@/lib/structuredData';
 
 export async function generateMetadata({
   params
@@ -18,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Home'});
-  return {title: 'MyHealPass', description: t('hero.body')};
+  return pageMetadata({locale, title: 'MyHealPass', description: t('hero.body')});
 }
 
 export function generateStaticParams() {
@@ -38,6 +41,8 @@ export default async function HomePage({
   const tApp = await getTranslations('App');
   const appOpen = isAppOpen();
   const headlines = heroHeadlines(locale);
+  // Undefined until the site has an address; nothing half-built is emitted.
+  const organization = organizationSchema(locale, t('hero.body'));
 
   const can = [
     {key: 'a', href: '/ai-report-summary'},
@@ -47,6 +52,7 @@ export default async function HomePage({
 
   return (
     <>
+      {organization ? <JsonLd data={organization} /> : null}
       {/*
         Hero. No background orbs and no gradient: the composition is the globe
         and the thread. The headline is real text rendered on the server in the

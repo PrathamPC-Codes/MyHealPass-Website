@@ -3,11 +3,16 @@ import {setRequestLocale} from 'next-intl/server';
 import tokens from '@/brand/tokens.json';
 import {Thread} from '@/components/Thread';
 import {GSAP_EASE} from '@/lib/motion';
+import {pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Design system — MyHealPass',
-  robots: {index: false, follow: false}
-};
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{locale: string}>;
+}): Promise<Metadata> {
+  const {locale} = await params;
+  return pageMetadata({locale, path: 'styleguide', title: 'Design system — MyHealPass', noindex: true});
+}
 
 type Ramp = Record<string, string>;
 

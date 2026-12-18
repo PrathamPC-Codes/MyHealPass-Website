@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {pageMetadata} from '@/lib/seo';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import {AppLink} from '@/components/AppLink';
@@ -13,7 +14,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Teleconsultation'});
-  return {title: `${t('title')} — MyHealPass`, description: t('intro')};
+  return pageMetadata({
+    locale,
+    path: 'teleconsultation',
+    title: `${t('title')} — MyHealPass`,
+    description: t('intro')
+  });
 }
 
 /** The interactive time-zone helper is milestone W8. */

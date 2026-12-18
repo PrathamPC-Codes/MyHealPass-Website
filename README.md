@@ -5,18 +5,19 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0**–**W10** are complete: setup, design system, layout shell, home
+Milestones **W0**–**W11** are complete: setup, design system, layout shell, home
 layout, inner pages, creative direction, real English content, app links, the
-signature interactions, the motion polish and the Hindi and Marathi
-translations.
+signature interactions, the motion polish, the Hindi and Marathi translations
+and the search-engine metadata.
 
 English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
-Marathi are now translated in full — all 251 strings, plus the example report's
+Marathi are now translated in full — all 250 strings, plus the example report's
 explanations — and are **waiting on the native-speaker review of the health
-wording** that the brief requires before launch. Until that happens,
-`Meta.translated` is `review` in both catalogues and every Hindi and Marathi
-page says so in one line at the top. `docs/TRANSLATION_REVIEW.md` is the review
-sheet.
+wording** that the brief requires before launch. Until that happens they are
+marked `review` in `lib/translations.ts`, which puts a line at the top of every
+Hindi and Marathi page and keeps those pages out of search engines.
+`docs/TRANSLATION_REVIEW.md` is the review sheet, and signing off is a two-line
+edit to that file.
 
 Pages that exist today, in all three languages:
 
@@ -70,7 +71,8 @@ Pages that exist today, in all three languages:
 | `npm run check:routes` | Fail if the build is missing a page (needs `out/`) |
 | `npm run check:bundle` | Fail if a route's JavaScript goes over budget (needs `out/`) |
 | `npm run check:links` | Fail on a dead link, or an app link that breaks the contract (needs `out/`) |
-| `npm run check:built` | All three of the above, after a build |
+| `npm run check:seo` | Fail on a wrong canonical, a broken language link or a sitemap that disagrees with the pages (needs `out/`) |
+| `npm run check:built` | All four of the above, after a build |
 | `npm run check` | Lint, typecheck, messages, contrast, colour classes and motion |
 
 Note: `npm run dev` serves `/en/`, `/hi/` and `/mr/`, but the bare `/` returns
@@ -249,6 +251,53 @@ reader loses nothing.
 
 The cycling headline is `aria-hidden` with a fixed `sr-only` copy beside it, so
 a screen reader is never fed a headline that changes every few seconds.
+
+## Being found
+
+Every page's title, description, canonical URL, language links and social tags
+are built in one place, `lib/seo.ts`, and each page passes only its locale,
+route, title and description. Fourteen pages writing their own would be
+fourteen chances to point a canonical at the wrong page, and a wrong canonical
+is invisible: nothing looks broken, the page simply stops being found.
+
+**One address, read once.** `lib/site.ts` is the only file that reads
+`NEXT_PUBLIC_WEBSITE_URL`. While it is empty the absolute tags — canonical,
+`hreflang`, sitemap entries, `og:image` — are left out rather than guessed, and
+`npm run check:seo` says so instead of failing. Set the variable and they all
+appear. A canonical pointing at an address that does not exist is worse than
+none: it tells a search engine the real page is elsewhere, and elsewhere is
+nothing.
+
+**A language is indexed when it has been checked.** `lib/translations.ts` holds
+each language's status. `review` puts the notice at the top of the page *and*
+sets `noindex`, so unreviewed health wording cannot appear in a search result
+without the notice that sits above it. Today that is Hindi and Marathi.
+`hreflang` is a set of mutual claims between pages that may be indexed, so
+while only English qualifies the annotations are omitted entirely rather than
+emitted as a cluster of one.
+
+**`robots.txt` blocks nothing, deliberately.** `Disallow` stops a crawler
+fetching a page, which means it never reads the `noindex` on it — the page can
+still be listed, with no description, on the strength of links alone. The
+`noindex` is the stronger instruction and blocking the page switches it off.
+
+**Structured data claims only what is true.** `Organization` and `FAQPage`,
+built from the same message keys the pages render. Not `MedicalBusiness`,
+`MedicalOrganization` or `Physician`: each would earn a richer result and each
+states that we provide medical care, which the medical disclaimer denies in
+three languages. `check:seo` fails the build if one ever appears.
+
+**The social cards are rendered once, not at build time.** `public/og/en.png`,
+`hi.png` and `mr.png` are 1200x630 typographic cards — wordmark, that
+language's headline in Eczar, the thread. `node scripts/make-og.mjs` regenerates
+them from the fonts the build itself downloaded; it needs a browser, so it is
+not part of `npm run build` and CI never runs it.
+
+`npm run check:seo` reads the exported `out/` folder, not the source, because
+every bug it looks for happens between the two: a canonical that points
+somewhere else, a language link with no page behind it, a sitemap listing a
+page that tells crawlers to ignore it, FAQ structured data that answers a
+question differently from the page.
 
 ## Performance budgets
 

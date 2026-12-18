@@ -65,23 +65,43 @@ result, and the patient and laboratory are invented.
 
 ### 4. Hindi and Marathi are translated and waiting on your review
 
-All 251 strings are now in Hindi and Marathi, and the example report's six
+All 250 strings are now in Hindi and Marathi, and the example report's six
 explanations are in all three languages. The brief requires a native speaker to
 check the health wording before launch, so until you do:
 
-- `Meta.translated` is `review` in `messages/hi.json` and `messages/mr.json`;
+- both languages are marked `review` in `lib/translations.ts`;
 - every Hindi and Marathi page carries one line at the top saying the
-  translation is still being checked.
+  translation is still being checked;
+- and those pages are `noindex`, so an unreviewed medical sentence cannot
+  appear in a search result without that line.
 
 `docs/TRANSLATION_REVIEW.md` is the review itself: the twenty health-critical
 strings side by side in all three languages, and the eleven wording choices
-worth a second opinion. Setting both flags to `yes` is the entire sign-off.
+worth a second opinion. Changing those two languages to `ready` in
+`lib/translations.ts` is the entire sign-off: the notice goes, and the pages
+join the sitemap and the language links.
 
 **If the app repository uses the same wording** for anything medical — the
 "not a diagnosis" and "not a prescription" lines especially — it is worth
 copying the approved Hindi and Marathi from `messages/hi.json` and
 `messages/mr.json` rather than translating twice and ending up with two
 different promises in the same product.
+
+## 5. Do not publish a second copy of these pages
+
+The website now tells search engines, on every page, which address is the
+canonical one for that page and that language. That only works while there is
+one copy.
+
+When the web app is deployed, it should **link to** the website's privacy,
+terms and medical-disclaimer pages rather than serve its own copies at the app
+address. Two addresses holding the same text means search engines pick one and
+the other disappears, and — more seriously for legal text — it means two copies
+that can drift apart. The website is the only home for them, as agreed in
+`docs/PROJECT_BRIEF.md`.
+
+The same applies to any marketing page the app might be tempted to add: if it
+describes the product rather than operating it, it belongs on the website.
 
 ## Done
 

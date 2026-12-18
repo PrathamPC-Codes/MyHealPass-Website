@@ -4,11 +4,12 @@ The brief says: *"Hindi and Marathi: natural, simple language, not word-for-word
 translation. Mark unsure wording; a native speaker reviews the health wording
 before launch."*
 
-This file is that review. Until it is signed off, `Meta.translated` in
-`messages/hi.json` and `messages/mr.json` is `review`, and every Hindi and
+This file is that review. Until it is signed off, Hindi and Marathi are marked
+`review` in `lib/translations.ts`. That does two things: every Hindi and
 Marathi page carries a line at the top saying the translation is still being
-checked. Flipping both flags to `yes` removes that line and is the only change
-needed once you are happy.
+checked, and those pages tell search engines not to list them — so an
+unreviewed medical sentence cannot turn up in a search result stripped of the
+notice above it. Section 4 says what to change once you are happy.
 
 **Status: waiting for review.**
 
@@ -230,11 +231,29 @@ by pressing each underlined word and switching the explanation language.
 
 ## 4. Sign-off
 
-When you are happy:
+When you are happy, open `lib/translations.ts` and change the two lines:
 
-- Set `Meta.translated` to `yes` in `messages/hi.json` and `messages/mr.json`.
-- The notice at the top of every Hindi and Marathi page disappears by itself.
-- Delete this file, or keep it as the record of what was reviewed and when.
+```ts
+export const TRANSLATION_STATUS: Record<Locale, TranslationStatus> = {
+  en: 'ready',
+  hi: 'ready',   // was 'review'
+  mr: 'ready'    // was 'review'
+};
+```
+
+That one edit does three things, and nothing else needs changing:
+
+- the notice at the top of every Hindi and Marathi page disappears;
+- those pages stop saying `noindex`, so search engines may list them;
+- they join the sitemap and the `hreflang` links, in both directions, so a
+  patient searching in Marathi is sent to the Marathi page rather than the
+  English one.
+
+Until then Hindi and Marathi are published and shareable, but not indexed:
+unreviewed health wording cannot turn up in a search result stripped of the
+notice that sits above it on the page.
+
+Keep this file as the record of what was reviewed and when.
 
 | Language | Reviewed by | Date |
 | --- | --- | --- |

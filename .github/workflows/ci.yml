@@ -51,6 +51,10 @@ jobs:
           # Empty on purpose until the app is deployed. The site then builds its
           # "early access" state, which the link check below verifies.
           NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+          # Empty until the site has an address. While it is, the build emits no
+          # canonical, hreflang or sitemap URLs rather than guessed ones, and
+          # the SEO check below reports that instead of failing.
+          NEXT_PUBLIC_WEBSITE_URL: ${{ vars.NEXT_PUBLIC_WEBSITE_URL }}
 
       - name: Verify every page exported in every language
         run: npm run check:routes
@@ -62,3 +66,6 @@ jobs:
         run: npm run check:links
         env:
           NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+
+      - name: Check search-engine metadata
+        run: npm run check:seo

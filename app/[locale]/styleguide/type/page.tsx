@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {Anek_Devanagari, Eczar} from 'next/font/google';
 import {setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
+import {pageMetadata} from '@/lib/seo';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import en from '@/messages/en.json';
@@ -29,10 +30,14 @@ const anek = Anek_Devanagari({
   display: 'swap'
 });
 
-export const metadata: Metadata = {
-  title: 'Display type — MyHealPass',
-  robots: {index: false, follow: false}
-};
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{locale: string}>;
+}): Promise<Metadata> {
+  const {locale} = await params;
+  return pageMetadata({locale, path: 'styleguide/type', title: 'Display type — MyHealPass', noindex: true});
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));

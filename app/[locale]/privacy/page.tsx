@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {pageMetadata} from '@/lib/seo';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import {LegalDraftNotice} from '@/components/LegalDraftNotice';
@@ -11,7 +12,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale, namespace: 'Privacy'});
-  return {title: `${t('title')} — MyHealPass`, robots: {index: false, follow: false}};
+  return pageMetadata({
+    locale,
+    path: 'privacy',
+    title: `${t('title')} — MyHealPass`,
+    noindex: true
+  });
 }
 
 export default async function PrivacyPage({

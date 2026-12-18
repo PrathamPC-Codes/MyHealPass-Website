@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {pageMetadata} from '@/lib/seo';
 import {Container} from '@/components/Container';
 import {PageHeader} from '@/components/PageHeader';
 import {LegalDraftNotice} from '@/components/LegalDraftNotice';
@@ -13,7 +14,12 @@ export async function generateMetadata({
   const t = await getTranslations({locale, namespace: 'Terms'});
   // Kept out of search until a lawyer has read it: a draft that ranks is worse
   // than no page, because people would rely on it.
-  return {title: `${t('title')} — MyHealPass`, robots: {index: false, follow: false}};
+  return pageMetadata({
+    locale,
+    path: 'terms',
+    title: `${t('title')} — MyHealPass`,
+    noindex: true
+  });
 }
 
 export default async function TermsPage({
