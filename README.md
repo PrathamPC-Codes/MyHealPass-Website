@@ -5,7 +5,7 @@ static HTML, so it can be served for free from Cloudflare Pages.
 
 ## Status
 
-Milestones **W0**–**W11** are complete: setup, design system, layout shell, home
+Milestones **W0**–**W12** are complete: setup, design system, layout shell, home
 layout, inner pages, creative direction, real English content, app links, the
 signature interactions, the motion polish, the Hindi and Marathi translations
 and the search-engine metadata.
@@ -72,6 +72,7 @@ Pages that exist today, in all three languages:
 | `npm run check:bundle` | Fail if a route's JavaScript goes over budget (needs `out/`) |
 | `npm run check:links` | Fail on a dead link, or an app link that breaks the contract (needs `out/`) |
 | `npm run check:seo` | Fail on a wrong canonical, a broken language link or a sitemap that disagrees with the pages (needs `out/`) |
+| `npm run check:a11y` | Fail on a missing landmark, a second `h1`, a skipped heading level, an unnamed control or a duplicate id (needs `out/`) |
 | `npm run check:built` | All four of the above, after a build |
 | `npm run check` | Lint, typecheck, messages, contrast, colour classes and motion |
 
@@ -303,21 +304,64 @@ question differently from the page.
 
 `brand/budgets.json` holds them and `npm run check:bundle` enforces them.
 
-The brief's target is 150 KB of JavaScript before the 3D loads. The site is at
-about 199 KB on the home page, and roughly 193 KB of that is Next.js App Router
-and React 19 themselves — react-dom alone is 72 KB gzipped. The check therefore
-fails at 210 KB and prints the distance to 150 KB on every run, so the gap stays
-visible. Closing it means removing the remaining client components (theme
-toggle, language switcher, mobile menu), which is milestone W12.
+The brief's budget is 150 KB of JavaScript before the 3D loads. The home page
+is at 162 KB and the other pages at 156–160 KB, so the budget is not met yet.
+About 138 KB of that is Next.js App Router, React 19 and next-intl themselves —
+react-dom alone is 70 KB gzipped. The check fails at 210 KB and prints the
+distance to 150 KB on every run, so the gap stays visible rather than quietly
+accepted. The one remaining lever is next-intl, which costs 17 KB in the
+browser; removing it means passing translated strings into the eight client
+components as props instead.
 
 The lazily loaded 3D chunk is about 237 KB gzipped, inside its 250 KB budget.
+The `<script noModule>` polyfill chunk, 39 KB, is reported separately and not
+counted: no browser that runs this site ever requests it.
 
-Measured on a throttled mid-range Android profile (412x915, CPU slowed to a
-quarter, 4G latency), serving the built site from a local server: LCP 0.67 s to
-0.72 s, and scrolling the whole of the home page, how-it-works, report summary
-and roadmap holds 60 fps with no late frames. Loading still costs a handful of
-long tasks (worst 181 ms on the home page, during hydration), which is the
-App Router bundle rather than the motion, and is what W12 is for.
+Measured in Chromium on the Lighthouse mobile profile (1.6 Mbps, 150 ms round
+trip, CPU slowed four times), serving the built site compressed the way
+Cloudflare Pages serves it:
+
+| page | LCP | CLS | total bytes | Lighthouse performance |
+| --- | --- | --- | --- | --- |
+| `/en/` | 0.53 s | 0.020 | 700 KB | 93 |
+| `/en/faq/` | 0.47 s | 0.002 | 363 KB | 99 |
+| `/hi/` | 0.64 s | 0.007 | 845 KB | 89 |
+| `/mr/` | 0.61 s | 0.008 | 845 KB | 91 |
+
+Largest Contentful Paint is well inside the 2.5 s budget and layout shift
+inside 0.05. The scores are computed from Lighthouse's own published scoring
+curves rather than by running Lighthouse, which is not installed here.
+
+Two fixes did most of that work. The fonts were being preloaded, and a
+`<link rel="preload">` ignores the `unicode-range` that otherwise stops a
+browser fetching Devanagari for an English page: every visitor was downloading
+499 KB of fonts in every language. Turning the preload off restores that
+gating — 217 KB on an English page, 359 KB on a Hindi one. Second, the client
+bundle was carrying the whole message catalogue for all three languages;
+`lib/clientMessages.ts` now ships only the eight namespaces client components
+actually read, which took the home page's HTML from 76 KB to 58 KB.
+
+## Accessibility
+
+`npm run check:a11y` reads the exported `out/` folder and checks what static
+markup can prove: one `<main>`, one `<h1>`, no skipped heading level, a header
+and footer landmark, the right `lang` on `<html>`, an accessible name on every
+link, button, image and form control, unique ids, `aria-labelledby` and
+`aria-describedby` that resolve, and a skip link first in the tab order.
+
+What markup cannot prove was checked in a real browser instead, outside CI:
+every one of the 33 tab stops on the home page shows a focus ring; the mobile
+menu reports `aria-expanded`, closes on Escape, returns focus to its button and
+can be tabbed out of; the 3D canvas and the cycling copy of the headline are
+out of the accessibility tree, with a stable screen-reader copy of the headline
+behind them; reduced motion stops the headline cycling and leaves nothing
+faded; and every one of 487 text blocks across ten pages meets WCAG AA contrast
+in both light and dark themes.
+
+Next.js writes the not-found page itself. It is a bare `<html>` with no `lang`,
+English-only text and no way back to the site. Changing it needs a root layout
+this site does not have, so `check:a11y` lists it as not checked rather than
+passing it, and it is still owed.
 
 ## Design tokens
 

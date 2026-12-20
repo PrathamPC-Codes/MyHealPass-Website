@@ -25,14 +25,33 @@ if (!fs.existsSync(OUT)) {
 
 const gzipSize = (file) => zlib.gzipSync(fs.readFileSync(file)).length;
 
-/** Every chunk referenced by one page's HTML. */
+/**
+ * The chunks one page references, split by who actually fetches them.
+ *
+ * Next.js emits a polyfill bundle on a `<script noModule>` tag. Every browser
+ * that understands ES modules — which is every browser since 2018 — skips it
+ * without a request. Counting it as "initial JavaScript" charged this site
+ * nearly 39 KB that no visitor has downloaded in years, and made the budget
+ * describe a browser nobody uses. It is measured and printed separately
+ * instead, so the number is smaller AND true, and so nobody later mistakes its
+ * absence for someone having quietly raised the budget.
+ */
 function chunksFor(htmlPath) {
   const html = fs.readFileSync(htmlPath, 'utf8');
-  const found = new Set();
-  for (const match of html.matchAll(/\/_next\/static\/chunks\/[^"')\s]+?\.js/g)) {
-    found.add(match[0]);
+
+  const legacy = new Set();
+  for (const tag of html.matchAll(/<script\b[^>]*>/g)) {
+    if (!/\bnoModule\b/.test(tag[0])) continue;
+    const src = tag[0].match(/src="([^"]+)"/)?.[1];
+    if (src) legacy.add(src);
   }
-  return found;
+
+  const modern = new Set();
+  for (const match of html.matchAll(/\/_next\/static\/chunks\/[^"')\s]+?\.js/g)) {
+    if (!legacy.has(match[0])) modern.add(match[0]);
+  }
+
+  return {modern, legacy};
 }
 
 const allChunks = new Set();
@@ -48,6 +67,7 @@ const walk = (dir) => {
 walk(path.join(OUT, '_next', 'static', 'chunks'));
 
 let failed = 0;
+let legacyBytes = 0;
 const referenced = new Set();
 
 console.log('Route                initial JS     limit    target');
@@ -63,12 +83,17 @@ for (const [route, budget] of Object.entries(budgets.routes)) {
     continue;
   }
 
-  const chunks = chunksFor(htmlPath);
+  const {modern, legacy} = chunksFor(htmlPath);
   let bytes = 0;
-  for (const chunk of chunks) {
+  for (const chunk of modern) {
     referenced.add(chunk);
     const file = path.join(OUT, chunk);
     if (fs.existsSync(file)) bytes += gzipSize(file);
+  }
+  for (const chunk of legacy) {
+    referenced.add(chunk);
+    const file = path.join(OUT, chunk);
+    if (fs.existsSync(file)) legacyBytes = Math.max(legacyBytes, gzipSize(file));
   }
 
   const kb = bytes / KB;
@@ -94,6 +119,12 @@ for (const chunk of allChunks) {
 }
 
 console.log('------------------------------------------------------');
+if (legacyBytes > 0) {
+  console.log(
+    `note  legacy polyfills ${(legacyBytes / KB).toFixed(1)} KB gz, on a ` +
+      '<script noModule> that no modern browser requests — not counted above'
+  );
+}
 if (largest.name) {
   const limit = budgets.lazy.largestChunkKb;
   const over = largest.kb > limit;

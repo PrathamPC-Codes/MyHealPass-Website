@@ -69,3 +69,6 @@ jobs:
 
       - name: Check search-engine metadata
         run: npm run check:seo
+
+      - name: Check accessibility of the exported pages
+        run: npm run check:a11y

@@ -3,7 +3,7 @@ import type {ReactNode} from 'react';
 import {Eczar, Mukta} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
-import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {SiteHeader} from '@/components/SiteHeader';
 import {TranslationNotice} from '@/components/TranslationNotice';
@@ -12,16 +12,36 @@ import {PageTransition} from '@/components/PageTransition';
 import {RevealRoot} from '@/components/Reveal';
 import {THEME_STORAGE_KEY} from '@/lib/theme';
 import {hasSiteUrl, SITE_URL} from '@/lib/site';
+import {clientMessages} from '@/lib/clientMessages';
 import '../globals.css';
 
-// One family covers Latin and Devanagari, so Hindi and Marathi share the Latin
-// metrics. The devanagari subset carries its own unicode-range, so English
-// visitors never download it.
+/*
+ * One family covers Latin and Devanagari, so Hindi and Marathi share the Latin
+ * metrics. Each subset carries its own unicode-range, so the browser fetches a
+ * file only when the page actually contains characters it covers.
+ *
+ * `preload: false` is the whole of the W12 font fix, and it is worth saying why
+ * the default was wrong here. next/font preloads every subset it is given, and
+ * a <link rel="preload"> is fetched whether or not one glyph from it is ever
+ * drawn — preload deliberately overrides the unicode-range gating, because it
+ * runs before the browser knows what is on the page. On a site with two scripts
+ * that meant 499 KB of fonts for every visitor, 406 KB of it Devanagari landing
+ * on English pages at high priority, competing with the text the reader was
+ * waiting for. The patients this site is for are on mid-range Android phones on
+ * mobile data, where that is somebody's money.
+ *
+ * Without the preload, unicode-range does its job: an English page fetches the
+ * Latin files and never asks for Devanagari at all. The cost is that fonts are
+ * discovered after the stylesheet rather than alongside it, which `display:
+ * swap` already covers — the text is readable in the fallback face throughout,
+ * and the fallback is metric-adjusted, so the swap does not move the page.
+ */
 const mukta = Mukta({
   subsets: ['latin', 'devanagari'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-mukta',
-  display: 'swap'
+  display: 'swap',
+  preload: false
 });
 
 // The headline face. Eczar was drawn Devanagari-first and carries a warm,
@@ -33,7 +53,8 @@ const eczar = Eczar({
   subsets: ['latin', 'devanagari'],
   weight: ['600', '700'],
   variable: '--font-display-face',
-  display: 'swap'
+  display: 'swap',
+  preload: false
 });
 
 /*
@@ -82,6 +103,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const t = await getTranslations('Nav');
+  const messages = await getMessages();
 
   return (
     <html lang={locale} dir="ltr" className={`${mukta.variable} ${eczar.variable}`}>
@@ -89,7 +111,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{__html: noFlashTheme}} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages(messages)}>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:font-semibold focus:text-on-primary"

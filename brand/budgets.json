@@ -5,7 +5,7 @@
       "label": "home",
       "limitKb": 210,
       "targetKb": 150,
-      "note": "About 193 KB of this is Next.js App Router and React 19 themselves (react-dom alone is 72 KB gzipped); the hero adds the rest. GSAP and the 3D scene are not counted here because both load after the page is on screen. Closing the gap to the 150 KB target means removing the last client components - theme toggle, language switcher, mobile menu - which is milestone W12, not something careful code can do."
+      "note": "About 138 KB of this is Next.js App Router, React 19 and next-intl themselves (react-dom alone is 70 KB gzipped); the hero adds the rest. GSAP and the 3D scene are not counted here because both load after the page is on screen, and neither is the legacy noModule polyfill chunk, which no browser that runs this site requests. The remaining 12 KB over the 150 KB target is next-intl in the browser, which can only go by passing translated strings into the client components as props."
     },
     "about": {
       "label": "about",

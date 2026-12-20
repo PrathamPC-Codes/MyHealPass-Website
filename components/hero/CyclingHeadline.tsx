@@ -22,6 +22,15 @@ export type HeadlineVariant = {lang: string; text: string};
  *    conjuncts apart and detaches vowel signs, turning words into nonsense.
  * 4. **It must not cost the page its budget.** GSAP is imported inside the
  *    effect so it lands in an async chunk rather than the first payload.
+ * 5. **It must not move the page.** The three headlines wrap to different
+ *    numbers of lines — up to 58 px apart — so swapping one for another used
+ *    to shove the paragraph and the buttons down the screen every few seconds,
+ *    under the eyes of someone reading them. The other two headlines are
+ *    therefore rendered into the same grid cell with `visibility: hidden`,
+ *    which takes up space without being seen or read, so the cell is always as
+ *    tall as the tallest of the three and nothing below it ever moves. The
+ *    cost is a line of blank space under the shorter headlines at some widths,
+ *    which is the better half of that trade.
  *
  * The swap is done through a ref and the component holds no React state on
  * purpose: a re-render would reset the element's text back to the
@@ -129,8 +138,31 @@ export function CyclingHeadline({
   return (
     <>
       <span className="sr-only">{variants[0]?.text}</span>
-      <span ref={host} aria-hidden="true" lang={variants[0]?.lang} className={className}>
-        {variants[0]?.text}
+      {/*
+        One grid cell, every variant in it. The visible one is the host the
+        effect animates; the rest are hidden but still measured, which is what
+        holds the height steady.
+      */}
+      <span className="grid" aria-hidden="true">
+        <span
+          ref={host}
+          // The one variant that is actually animated and swapped. Named so
+          // the Devanagari split test can find it among its hidden siblings.
+          data-headline=""
+          lang={variants[0]?.lang}
+          className={`col-start-1 row-start-1 ${className ?? ''}`}
+        >
+          {variants[0]?.text}
+        </span>
+        {variants.slice(1).map((variant) => (
+          <span
+            key={variant.lang}
+            lang={variant.lang}
+            className={`invisible col-start-1 row-start-1 ${className ?? ''}`}
+          >
+            {variant.text}
+          </span>
+        ))}
       </span>
     </>
   );

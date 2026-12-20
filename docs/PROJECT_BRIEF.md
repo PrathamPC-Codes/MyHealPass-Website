@@ -238,5 +238,5 @@ GitHub Actions builds and deploys; it does not host anything itself.
 | W9 | Motion polish | Section reveals, page transitions, micro-interactions, dark-mode check of every animation | Smooth on a mid-range Android phone; no animation delays reading | Later |
 | W10 | Hindi and Marathi | Translate the approved English; word-level animation for Devanagari | All keys translated; native-speaker review done for health wording | Later |
 | W11 | SEO | Metadata, `hreflang`, sitemap, robots, structured data (Organization, FAQPage), social preview images | Valid in Google's Rich Results test | Later |
-| W12 | Performance and accessibility | Meet section 4 budgets; Lighthouse; keyboard and screen-reader pass; low-end device test | All budgets met; Lighthouse targets met | Later |
+| W12 | Performance and accessibility | Meet section 4 budgets; Lighthouse; keyboard and screen-reader pass; low-end device test | All budgets met; Lighthouse targets met | Done — LCP, CLS and the 3D budget met, Lighthouse 89–99; JavaScript still 6–12 KB over 150 KB |
 | W13 | Launch | Cloudflare Pages deploy workflow, secrets guide, launch checklist; custom domain later | Site live on the free Cloudflare URL after I say "push" and merge | Later |
