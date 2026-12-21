@@ -14,6 +14,7 @@
 import {readFileSync, existsSync} from 'node:fs';
 import {readdir} from 'node:fs/promises';
 import {resolve, relative} from 'node:path';
+import {basePathOf, withoutBase} from './base-path.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const out = resolve(root, 'out');
@@ -118,6 +119,14 @@ const indexable = pages.filter((page) => !/noindex/.test(page.robots ?? ''));
 
 /* ---- the site's address, taken from the build ---- */
 
+/*
+ * The sub-folder the site is served from, if any — GitHub Pages puts a project
+ * site under the repository's name. Every address the pages publish carries it;
+ * the files on disk do not, so it goes on when building an address and comes
+ * off when looking one up.
+ */
+const BASE = basePathOf(out);
+
 const origins = new Set(
   pages.map((page) => page.canonical && new URL(page.canonical).origin).filter(Boolean)
 );
@@ -130,14 +139,14 @@ const configured = Boolean(origin);
 console.log(`--- ${pages.length} pages, ${indexable.length} indexable ---`);
 console.log(
   configured
-    ? `ok   every canonical is at ${origin}`
+    ? `ok   every canonical is at ${origin}${BASE}`
     : 'note NEXT_PUBLIC_WEBSITE_URL was not set for this build, so there are no\n' +
       '     canonical, hreflang, sitemap or social-image URLs. Set it and they appear.'
 );
 
 /* ---- per page ---- */
 
-const urlOf = (page) => origin && `${origin}/${page.path.replace(/index\.html$/, '')}`;
+const urlOf = (page) => origin && `${origin}${BASE}/${page.path.replace(/index\.html$/, '')}`;
 const byUrl = new Map(pages.map((page) => [urlOf(page), page]));
 
 const pagesMark = mark();
@@ -165,7 +174,7 @@ for (const page of pages) {
     if (!page.og['og:image']) fail(`${where}: no og:image`);
     else {
       const image = new URL(page.og['og:image']).pathname;
-      if (!existsSync(resolve(out, image.slice(1)))) {
+      if (!existsSync(resolve(out, withoutBase(BASE, image).slice(1)))) {
         fail(`${where}: og:image ${image} is not in the build`);
       }
     }
@@ -227,7 +236,9 @@ okSince(
   langMark,
   expectCluster
     ? `hreflang is complete and reciprocal across ${indexableLocales.join(', ')}`
-    : `no hreflang, correctly: only ${indexableLocales.join(', ')} may be indexed`
+    : indexableLocales.length === 0
+      ? 'no hreflang, correctly: nothing on this site may be indexed yet'
+      : `no hreflang, correctly: only ${indexableLocales.join(', ')} may be indexed`
 );
 
 /* ---- the sitemap must agree with the pages ---- */

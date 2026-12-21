@@ -30,9 +30,24 @@ export const TRANSLATION_STATUS: Record<Locale, TranslationStatus> = {
   mr: 'review'
 };
 
+/*
+ * A switch over the whole site, independent of any one language.
+ *
+ * The site goes live before it is finished being checked: two facts are still
+ * placeholders, the legal pages are drafts waiting on a lawyer, and the brief
+ * forbids shipping a visible placeholder into a search result. While this is
+ * off, every page is live and shareable but carries noindex, so a link sent to
+ * a person works and a search engine stays away.
+ *
+ * Read at BUILD time, so turning it on means building and deploying again.
+ * Anything other than the exact word "true" is off, which is the safe way
+ * round: a typo leaves the site unindexed rather than exposing it.
+ */
+export const siteIndexable = process.env.NEXT_PUBLIC_SITE_INDEXABLE === 'true';
+
 /** Whether a language's pages may be indexed by a search engine. */
 export function isIndexable(locale: Locale): boolean {
-  return TRANSLATION_STATUS[locale] === 'ready';
+  return siteIndexable && TRANSLATION_STATUS[locale] === 'ready';
 }
 
 /** The languages that may be indexed, in the order they are declared. */

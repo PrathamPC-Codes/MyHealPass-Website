@@ -1,14 +1,15 @@
 # MyHealPass — website
 
 The public marketing site for MyHealPass. Built with Next.js and exported as
-static HTML, so it can be served for free from Cloudflare Pages.
+static HTML, so it can be served for free from GitHub Pages.
 
 ## Status
 
-Milestones **W0**–**W12** are complete: setup, design system, layout shell, home
+Milestones **W0**–**W13** are complete: setup, design system, layout shell, home
 layout, inner pages, creative direction, real English content, app links, the
-signature interactions, the motion polish, the Hindi and Marathi translations
-and the search-engine metadata.
+signature interactions, the motion polish, the Hindi and Marathi translations,
+the search-engine metadata, the performance and accessibility work, and the
+deploy to GitHub Pages.
 
 English copy is real and comes only from `docs/PRODUCT_FACTS.md`. Hindi and
 Marathi are now translated in full — all 250 strings, plus the example report's
@@ -73,6 +74,7 @@ Pages that exist today, in all three languages:
 | `npm run check:links` | Fail on a dead link, or an app link that breaks the contract (needs `out/`) |
 | `npm run check:seo` | Fail on a wrong canonical, a broken language link or a sitemap that disagrees with the pages (needs `out/`) |
 | `npm run check:a11y` | Fail on a missing landmark, a second `h1`, a skipped heading level, an unnamed control or a duplicate id (needs `out/`) |
+| `npm run check:deploy` | Fail when the folder the site is served from and the address it publishes disagree (run before building) |
 | `npm run check:built` | All four of the above, after a build |
 | `npm run check` | Lint, typecheck, messages, contrast, colour classes and motion |
 
@@ -98,10 +100,13 @@ URL:
 Because a static export cannot run middleware, the bare `/` is handled by two
 belt-and-braces fallbacks that both lead to the same place:
 
-1. `public/_redirects` — Cloudflare Pages sends `/` to `/en/` with a 302.
-2. `public/index.html` — if that file is served instead, it detects the
-   browser's language, falls back to a `<meta http-equiv="refresh">`, and
-   offers three plain links for visitors without JavaScript.
+1. `public/index.html` — it detects the browser's language, falls back to a
+   `<meta http-equiv="refresh">`, and offers three plain links for visitors
+   without JavaScript. Its links are **relative**, so the same file works
+   whether the site is served from the root of a domain or from a sub-folder.
+2. `public/_redirects` — a 302 from `/` to `/en/`. GitHub Pages ignores this
+   file; it is kept so that moving the site to Cloudflare Pages later needs no
+   new work.
 
 Translations live in `messages/en.json`, `messages/hi.json` and
 `messages/mr.json`. Adding a language means adding a file there and listing the
@@ -319,7 +324,7 @@ counted: no browser that runs this site ever requests it.
 
 Measured in Chromium on the Lighthouse mobile profile (1.6 Mbps, 150 ms round
 trip, CPU slowed four times), serving the built site compressed the way
-Cloudflare Pages serves it:
+GitHub Pages serves it (gzip, same as the host):
 
 | page | LCP | CLS | total bytes | Lighthouse performance |
 | --- | --- | --- | --- | --- |
@@ -398,8 +403,31 @@ licence only if you decide the code should be reusable.
 
 ## Deployment
 
-Not configured yet. Cloudflare Pages, driven by a GitHub Actions workflow, is
-milestone W13. Pushing to `main` will publish the live site once that exists.
+GitHub Pages, published by `.github/workflows/deploy-website.yml` on every push
+to `main`. The workflow runs every check first and publishes only if they all
+pass, so a broken build can never reach the live site — the last good version
+keeps serving. There are no secrets: GitHub Pages is published with a token the
+workflow holds for the length of the run.
+
+Four repository variables decide where the site thinks it lives and whether
+search engines may index it:
+
+| variable | what it does |
+| --- | --- |
+| `BASE_PATH` | The folder the host serves the site from, `/MyHealPass-Website` for a project site and empty for a custom domain |
+| `NEXT_PUBLIC_WEBSITE_URL` | The site's own address, including that folder |
+| `NEXT_PUBLIC_APP_URL` | The web app's address; empty keeps every app button in its "Early access opening soon" state |
+| `NEXT_PUBLIC_SITE_INDEXABLE` | `true` lets search engines in; anything else puts `noindex` on every page while the site stays live and shareable |
+
+All four are read while the site is **built**, so changing one in Settings does
+nothing until the workflow runs again. `npm run check:deploy` runs before the
+build and fails if `BASE_PATH` and the folder at the end of
+`NEXT_PUBLIC_WEBSITE_URL` disagree — a mismatch that otherwise produces a site
+that looks right and sends every search engine to pages that do not exist.
+
+**`docs/LAUNCH.md` has the step-by-step setup, what a good run looks like, what
+each failure means, the checklist to finish before letting Google in, and how
+to move to a custom domain.**
 
 ## Source of truth
 

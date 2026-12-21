@@ -43,7 +43,10 @@ function chunksFor(htmlPath) {
   for (const tag of html.matchAll(/<script\b[^>]*>/g)) {
     if (!/\bnoModule\b/.test(tag[0])) continue;
     const src = tag[0].match(/src="([^"]+)"/)?.[1];
-    if (src) legacy.add(src);
+    // Stored without the base path, so it matches the search below whether or
+    // not the build was made for a sub-folder.
+    const at = src?.indexOf('/_next/') ?? -1;
+    if (at !== -1) legacy.add(src.slice(at));
   }
 
   const modern = new Set();

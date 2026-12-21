@@ -1,9 +1,28 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+/*
+ * Where the site sits on its host.
+ *
+ * GitHub Pages serves a project site from a sub-folder named after the
+ * repository — https://user.github.io/MyHealPass-Website/ — so every link and
+ * every asset needs that prefix. Set BASE_PATH to "/MyHealPass-Website" for
+ * that. Leave it empty when the site is served from the root of its own
+ * domain, which is what a custom domain, a user site or Cloudflare Pages give.
+ *
+ * It is read at BUILD time, like the two NEXT_PUBLIC_ addresses, so changing
+ * it means building and deploying again.
+ */
+const rawBasePath = (process.env.BASE_PATH ?? '').trim().replace(/\/+$/, '');
+if (rawBasePath && !rawBasePath.startsWith('/')) {
+  throw new Error(`BASE_PATH must start with "/" — got ${JSON.stringify(rawBasePath)}`);
+}
+const basePath = rawBasePath;
+
 const nextConfig: NextConfig = {
-  // Cloudflare Pages serves plain files, so every page is pre-rendered to HTML.
+  // The host serves plain files, so every page is pre-rendered to HTML.
   output: 'export',
+  ...(basePath ? {basePath, assetPrefix: basePath} : {}),
   // Emits /en/index.html instead of /en.html, which static hosts serve cleanly.
   trailingSlash: true,
   // No Next.js image server exists in a static export.

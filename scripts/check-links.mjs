@@ -14,6 +14,7 @@
  */
 import {readdirSync, readFileSync, statSync, existsSync} from 'node:fs';
 import {join, relative} from 'node:path';
+import {basePathOf, withoutBase} from './base-path.mjs';
 
 const OUT = 'out';
 const LOCALES = ['en', 'hi', 'mr'];
@@ -46,8 +47,15 @@ function htmlFiles(dir) {
 }
 
 /** Does an internal path exist in the export? */
+/*
+ * Links in the HTML carry the prefix the site is served from; the files on
+ * disk do not. Taking the prefix off is what makes a link and a file the same
+ * thing again.
+ */
+const BASE = basePathOf(OUT);
+
 function exported(pathname) {
-  const clean = pathname.replace(/^\//, '');
+  const clean = withoutBase(BASE, pathname).replace(/^\//, '');
   return (
     existsSync(join(OUT, clean, 'index.html')) ||
     existsSync(join(OUT, clean)) ||
@@ -108,6 +116,20 @@ for (const file of htmlFiles(OUT)) {
 
     if (/^https?:\/\//i.test(href)) {
       if (appOrigin !== '' && href.startsWith(appOrigin)) appLinks.push({where, href});
+      continue;
+    }
+
+    /*
+     * One file is allowed relative links: the root redirect page. It has to
+     * work both at the root of a domain and inside the sub-folder GitHub Pages
+     * serves a project site from, and a link beginning with "/" would jump out
+     * of that sub-folder. Its links still have to land somewhere, so they are
+     * resolved against the page's own folder and checked like any other.
+     */
+    if (where === 'index.html') {
+      internal += 1;
+      const pathname = '/' + href.split(/[?#]/)[0].replace(/^\.\//, '');
+      if (!exported(pathname)) fail('relative link to a page that was not exported');
       continue;
     }
 

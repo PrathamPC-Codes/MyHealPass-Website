@@ -16,6 +16,13 @@ jobs:
     name: Lint, type-check, build
     runs-on: ubuntu-latest
 
+    # The same settings the deploy workflow builds with, so what CI checks is
+    # the site that would be published, not a different one served from a
+    # different folder.
+    env:
+      BASE_PATH: ${{ vars.BASE_PATH }}
+      NEXT_PUBLIC_SITE_INDEXABLE: ${{ vars.NEXT_PUBLIC_SITE_INDEXABLE }}
+
     steps:
       - uses: actions/checkout@v4
 
@@ -44,6 +51,11 @@ jobs:
 
       - name: Check motion tokens
         run: npm run check:motion
+
+      - name: Check deployment settings
+        run: npm run check:deploy
+        env:
+          NEXT_PUBLIC_WEBSITE_URL: ${{ vars.NEXT_PUBLIC_WEBSITE_URL }}
 
       - name: Build static export
         run: npm run build

@@ -5,31 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>MyHealPass</title>
-    <meta http-equiv="refresh" content="0; url=/en/" />
+    <!--
+      Every page of this site lives under a language prefix, so the address
+      with no language has no page of its own and has to send the visitor on.
+
+      Every link below is RELATIVE on purpose. GitHub Pages serves a project
+      site from a sub-folder named after the repository, and a link beginning
+      with "/" would jump out of that sub-folder and land on a page that does
+      not exist. Written relatively, the same file works whether the site is
+      served from https://example.com/ or from
+      https://user.github.io/MyHealPass-Website/.
+
+      GitHub Pages cannot redirect on the server the way Cloudflare's
+      _redirects file does, so this page is the redirect: the meta refresh
+      below works with no JavaScript, the script improves on it by honouring
+      the browser's own language, and the list underneath is what someone sees
+      if both are blocked.
+    -->
+    <meta http-equiv="refresh" content="0; url=en/" />
     <script>
-      // Progressive enhancement only. The meta refresh above is the fallback
-      // and the Cloudflare _redirects rule normally handles this before the
-      // file is ever served.
       (function () {
         var supported = ['en', 'hi', 'mr'];
         var langs = navigator.languages || [navigator.language || 'en'];
         for (var i = 0; i < langs.length; i++) {
           var tag = String(langs[i]).toLowerCase().split('-')[0];
           if (supported.indexOf(tag) !== -1) {
-            location.replace('/' + tag + '/');
+            location.replace(tag + '/');
             return;
           }
         }
-        location.replace('/en/');
+        location.replace('en/');
       })();
     </script>
   </head>
   <body>
-    <p>Redirecting to <a href="/en/">/en/</a>.</p>
+    <p>Redirecting to <a href="en/">English</a>.</p>
     <ul>
-      <li><a href="/en/">English</a></li>
-      <li><a href="/hi/">हिन्दी</a></li>
-      <li><a href="/mr/">मराठी</a></li>
+      <li><a href="en/">English</a></li>
+      <li><a href="hi/">हिन्दी</a></li>
+      <li><a href="mr/">मराठी</a></li>
     </ul>
   </body>
 </html>
