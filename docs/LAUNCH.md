@@ -6,12 +6,18 @@ do by hand, and what to check before you let Google find it.
 The site is hosted on **GitHub Pages**. GitHub Actions builds it and publishes
 it; GitHub Pages serves it. There is no other account, no API key, and no card.
 
+**It is already live, at https://prathampc-codes.github.io/MyHealPass-Website/.**
+Section 1 below is kept because it is what you would do again on a new
+repository, and because steps 1b and 2 are the two that caught us out the first
+time. If the site is already running and you only want to change something,
+skip to section 4.
+
 ---
 
 ## 1. What you do once
 
-Five minutes, all of it in this repository's **Settings** tab on github.com.
-Do them in this order — step 2 needs the address that step 1 gives you.
+All of it in this repository's **Settings** tab on github.com. Do them in this
+order — step 2 needs the address that step 1 gives you.
 
 ### Step 1 — turn on Pages, with Actions as the source
 
@@ -31,10 +37,48 @@ is:
 https://prathampc-codes.github.io/MyHealPass-Website/
 ```
 
-### Step 2 — add four repository variables
+### Step 1b — let `main` deploy to the `github-pages` environment
+
+Only needed if Pages was ever set to "Deploy from a branch" first, which it was
+here. It is worth knowing about because the failure it causes looks like
+nothing to do with branches.
+
+**Settings → Environments → `github-pages` → Deployment branches**
+`https://github.com/PrathamPC-Codes/MyHealPass-Website/settings/environments`
+
+GitHub's own documentation explains why: "If the environment is created from
+running implicit page builds (for example, from a branch or folder source), the
+source branch will be added as a protection rule to the environment." So the
+first time Pages was pointed at a branch, GitHub quietly created a
+`github-pages` environment locked to that branch — and switching Source to
+GitHub Actions afterwards does **not** remove the lock.
+
+Delete any rule naming a branch that is not `main`, then
+**Add deployment branch or tag rule** → Ref type **Branch** → pattern `main` →
+**Add rule**. Setting the dropdown to "All branches" also works, but naming
+`main` is tighter: only `main` should ever publish the live site.
+
+If you skip this, the build job goes green, the site uploads, and the publish
+job fails instantly with:
+
+```
+Branch "main" is not allowed to deploy to github-pages
+due to environment protection rules.
+```
+
+That message does not appear in the step log — it is an annotation on the run's
+summary page, which is why it is easy to miss.
+
+### Step 2 — add three repository variables
 
 **Settings → Secrets and variables → Actions → Variables tab → New repository
 variable**
+
+Or go straight there:
+`https://github.com/PrathamPC-Codes/MyHealPass-Website/settings/variables/actions`
+
+"Variables" is a tab along the top of that screen, next to "Secrets" — not an
+item in the sidebar.
 
 These are *variables*, not secrets. They are public addresses that appear in
 the page source anyway, and keeping them readable means that when a deploy goes
@@ -44,8 +88,15 @@ wrong you can see what it was built with.
 | --- | --- | --- |
 | `BASE_PATH` | `/MyHealPass-Website` | The folder Pages serves the site from. No trailing slash. |
 | `NEXT_PUBLIC_WEBSITE_URL` | `https://prathampc-codes.github.io/MyHealPass-Website` | The site's own address, used for canonical links, the sitemap and social previews. No trailing slash. |
-| `NEXT_PUBLIC_APP_URL` | *(leave empty)* | The web app's address. While it is empty, every app button says "Early access opening soon" and goes to the Contact page. |
 | `NEXT_PUBLIC_SITE_INDEXABLE` | `false` | Keeps the whole site out of Google for now. Change it to `true` when section 4 below is done. |
+
+**`NEXT_PUBLIC_APP_URL` is deliberately not in that list.** GitHub will not let
+you save a variable with an empty value, so do not create it at all: a variable
+that does not exist and a variable that is empty are the same thing to the
+workflow. Until the web app is deployed, every app button on the site says
+"Early access opening soon" and goes to the Contact page, which is what we
+want. Create the variable, with a real address in it, on the day the app goes
+live — then run the workflow again. No code changes.
 
 `BASE_PATH` and the end of `NEXT_PUBLIC_WEBSITE_URL` have to name the same
 folder. If they disagree the deploy stops before it builds and tells you so —
@@ -59,7 +110,7 @@ Push anything to `main`, or go to **Actions → Deploy website → Run workflow*
 Watch the run. It does the checks first, builds, then publishes. When the
 **Publish to GitHub Pages** job turns green it prints the live address.
 
-All four variables are read while the site is **built**, so changing one in
+All of these variables are read while the site is **built**, so changing one in
 Settings does nothing on its own. After changing any of them, run the workflow
 again.
 
@@ -89,6 +140,11 @@ variable and run the workflow again.
 **The front page is a blank white screen.** The bare address has no page of its
 own — it is a redirect to `/en/`. If it stays blank, the redirect file did not
 reach the build; check that `public/index.html` is still there.
+
+**The build job is green but the publish job fails in seconds, having run no
+steps at all.** An environment protection rule is rejecting the branch. See
+step 1b. Open the run's summary page rather than the job log — the reason is
+written there as an annotation, not in the log.
 
 **"Get Pages site failed" or a permissions error in the publish job.** Step 1
 was not done, or Source is still "Deploy from a branch".
