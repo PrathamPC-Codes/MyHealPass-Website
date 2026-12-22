@@ -44,11 +44,31 @@ const mukta = Mukta({
   preload: false
 });
 
-// The headline face. Eczar was drawn Devanagari-first and carries a warm,
-// slightly flared serif for Latin, so an English headline and a Hindi or
-// Marathi one feel like the same voice rather than two fonts taking turns.
-// Compare it against Anek Devanagari at /styleguide/type/; changing the face
-// means changing this import and brand/tokens.json -> font.family.display.
+/*
+ * The headline face. Settled: Eczar, not Anek Devanagari.
+ *
+ * Eczar was drawn Devanagari-first and carries a warm, slightly flared serif
+ * for Latin, so an English headline and a Hindi or Marathi one feel like the
+ * same voice rather than two fonts taking turns. On a site whose whole promise
+ * is reading your own report in your own language, headlines that treat
+ * Devanagari as the first thought rather than a port are the argument made in
+ * the type itself.
+ *
+ * Anek is the better-behaved font and the wrong one here. It comes from Ek
+ * Type, who also drew Mukta below — so it agrees with the body text instead of
+ * answering it, and a page whose headings and paragraphs share a skeleton has
+ * no hierarchy left to give a frightened reader. The serif is what makes a
+ * heading read as a heading before anyone has parsed a word of it.
+ *
+ * The one open question is Marathi, which prefers letterforms Hindi does not;
+ * the eyelash ra (ऱ) is where that shows first. That belongs to the native
+ * speaker reviewing the health wording, not to this decision. If they object,
+ * Tiro Devanagari Marathi is the fallback, and it ships one weight — so the
+ * headings would lose the 600/700 distinction.
+ *
+ * The comparison is kept at /styleguide/type/ as the record of why. Changing
+ * the face means this import and brand/tokens.json -> font.family.display.
+ */
 const eczar = Eczar({
   subsets: ['latin', 'devanagari'],
   weight: ['600', '700'],
