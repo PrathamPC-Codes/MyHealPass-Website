@@ -87,7 +87,7 @@ export default async function AiReportSummaryPage({
             </ul>
             <Link
               href="/medical-disclaimer"
-              className="mt-6 inline-block font-semibold text-primary underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:decoration-primary"
+              className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:decoration-primary"
             >
               {t('disclaimerLink')}
             </Link>

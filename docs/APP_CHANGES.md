@@ -103,6 +103,39 @@ that can drift apart. The website is the only home for them, as agreed in
 The same applies to any marketing page the app might be tempted to add: if it
 describes the product rather than operating it, it belongs on the website.
 
+## 6. The page background is no longer pure white
+
+`brand/tokens.json` is shared between the two repositories, and it has gone
+from 3.0.0 to 3.1.0. One group was added, `color.paper`, and nothing was
+removed or changed — so an app reading 3.0.0 keeps working exactly as it did.
+
+```
+color.paper.page    #FCFAF6   the page itself
+color.paper.tint    #F6F3EC   the alternating bands
+color.paper.strong  #EFEBE1   the step above those
+color.paper.line    #D3CBB2   the rule drawn on any of them
+```
+
+The website now paints its light-mode page, surfaces and rules from these
+instead of from the violet-leaning neutrals. The reason is in
+`docs/PROJECT_BRIEF.md`: a warm off-white, not stark white.
+
+**What the app should do.** If the app wants to look like the same product,
+point its light-mode background, surface and border at `color.paper` rather
+than `color.neutral.0`, `.50`, `.100` and `.200`. Dark mode is unchanged in
+both.
+
+**What the app must not do.** `color.neutral.0` is still pure white and must
+stay that way: it is the text on violet buttons and mint chips, where warm
+white reads as a mistake. The paper colours are for backgrounds and rules
+only, never for text on a coloured surface.
+
+One thing worth knowing before copying the values: a violet rule on warm paper
+all but disappears, which is why `paper.line` is both warmer and darker than
+the `neutral.200` it replaces. Changing the background without also changing
+the rule leaves the dividers at about 1.3:1, which is on the edge of not being
+visible at all.
+
 ## Done
 
 _None yet._

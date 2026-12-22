@@ -29,6 +29,25 @@
   --color-accent-900: #0a423b;
   --color-accent-950: #022622;
 
+  /*
+   * Paper, for the page itself.
+   *
+   * The neutrals above lean violet so the page sits under the brand colour,
+   * which is right for borders and type but gives a cold sheet to read on.
+   * These three are the same lightnesses carried round to the warm side: the
+   * off-white of a book rather than the white of a screen. Someone opening
+   * this site is usually reading a worrying medical report, and the warmer
+   * light is kinder to sit in.
+   *
+   * Deliberately separate from neutral-0, which stays pure white because it
+   * is also the text on violet buttons and mint chips, where anything but
+   * white would look like a mistake.
+   */
+  --color-paper: #fcfaf6;
+  --color-paper-tint: #f6f3ec;
+  --color-paper-strong: #efebe1;
+  --color-paper-line: #d3cbb2;
+
   --color-neutral-0: #ffffff;
   --color-neutral-50: #f8f7fc;
   --color-neutral-100: #f1eff9;
@@ -89,10 +108,10 @@
  * light and dark are one decision made in one place.
  */
 :root {
-  --role-bg: var(--color-neutral-0);
-  --role-surface: var(--color-neutral-50);
-  --role-surface-strong: var(--color-neutral-100);
-  --role-border: var(--color-neutral-200);
+  --role-bg: var(--color-paper);
+  --role-surface: var(--color-paper-tint);
+  --role-surface-strong: var(--color-paper-strong);
+  --role-border: var(--color-paper-line);
   --role-border-strong: var(--color-neutral-500);
   --role-fg: var(--color-neutral-900);
   --role-fg-muted: var(--color-neutral-600);

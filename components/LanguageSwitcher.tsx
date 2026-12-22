@@ -29,7 +29,13 @@ export function LanguageSwitcher() {
                 hrefLang={locale}
                 aria-current={current ? 'true' : undefined}
                 className={
-                  'block rounded-pill px-3 py-1 text-sm font-semibold transition-[background-color,color] duration-150 ' +
+                  /*
+                     min-h-11 is 44px: a thumb pad, which is what the guidance
+                     is measuring. The pill looks the same as it did — the
+                     height comes from centring the label in a taller box, not
+                     from making the label bigger.
+                  */
+                  'flex min-h-11 items-center rounded-pill px-3.5 text-sm font-semibold transition-[background-color,color] duration-150 ' +
                   (current
                     ? 'bg-primary text-on-primary'
                     : 'text-fg-muted hover:bg-surface-strong hover:text-fg')

@@ -25,12 +25,12 @@ export function SiteFooter() {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-fg-muted">
               {t(column.titleKey)}
             </h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-1">
               {column.items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
+                    className="flex min-h-11 items-center text-sm text-fg-muted transition-colors duration-150 hover:text-fg"
                   >
                     {nav(item.labelKey)}
                   </Link>

@@ -21,7 +21,7 @@ export async function Faq({keys}: {keys: readonly string[]}) {
     <div className="max-w-prose divide-y divide-border border-y border-border">
       {keys.map((key) => (
         <details key={key} className="group py-5">
-          <summary className="flex cursor-pointer items-start justify-between gap-6 font-display text-lg font-semibold tracking-tight marker:content-['']">
+          <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-6 font-display text-lg font-semibold tracking-tight marker:content-['']">
             {t(`items.${key}.q`)}
             {/*
               A plus that becomes a minus: two bars, one of which rotates flat
@@ -31,7 +31,7 @@ export async function Faq({keys}: {keys: readonly string[]}) {
             */}
             <span
               aria-hidden="true"
-              className="relative mt-2.5 h-[2px] w-4 shrink-0 bg-fg-muted before:absolute before:inset-0 before:bg-fg-muted before:transition-transform before:duration-[var(--duration-fast)] before:content-[''] group-open:before:rotate-0 before:rotate-90"
+              className="relative h-[2px] w-4 shrink-0 bg-fg-muted before:absolute before:inset-0 before:bg-fg-muted before:transition-transform before:duration-[var(--duration-fast)] before:content-[''] group-open:before:rotate-0 before:rotate-90"
             />
           </summary>
           <p className="mt-3 text-lg leading-relaxed text-fg-muted">{t(`items.${key}.a`)}</p>

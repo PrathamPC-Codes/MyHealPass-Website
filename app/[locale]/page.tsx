@@ -249,7 +249,7 @@ export default async function HomePage({
           </ol>
 
           <div data-reveal className="mt-8">
-            <Link href="/roadmap" className="font-semibold text-primary underline-offset-4 hover:underline">
+            <Link href="/roadmap" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">
               {t('phases.link')}
             </Link>
           </div>
@@ -276,7 +276,7 @@ export default async function HomePage({
           </div>
 
           <div data-reveal className="mt-8">
-            <Link href="/faq" className="font-semibold text-primary underline-offset-4 hover:underline">
+            <Link href="/faq" className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline">
               {t('faq.link')}
             </Link>
           </div>

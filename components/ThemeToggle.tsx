@@ -34,7 +34,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid h-9 w-9 place-items-center rounded-md border border-border bg-surface text-fg transition-[background-color,border-color] duration-150 hover:border-border-strong hover:bg-surface-strong"
+      className="grid h-11 w-11 place-items-center rounded-md border border-border bg-surface text-fg transition-[background-color,border-color] duration-150 hover:border-border-strong hover:bg-surface-strong"
     >
       <span className="theme-light-only items-center justify-center">
         <span className="sr-only">{t('toDark')}</span>

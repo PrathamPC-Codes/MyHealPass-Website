@@ -1,6 +1,6 @@
 export function Logo({className = ''}: {className?: string}) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex min-h-11 items-center gap-2.5 ${className}`}>
       <span
         aria-hidden="true"
         className="grid h-8 w-8 place-items-center rounded-md bg-primary text-on-primary"
