@@ -13,6 +13,7 @@ import {Link} from '@/i18n/navigation';
 import {routing, type Locale} from '@/i18n/routing';
 import {JsonLd} from '@/components/JsonLd';
 import {organizationSchema} from '@/lib/structuredData';
+import {Faq} from '@/components/Faq';
 
 export async function generateMetadata({
   params
@@ -38,6 +39,7 @@ export default async function HomePage({
   const {locale} = await params;
   setRequestLocale(locale);
   const t = await getTranslations('Home');
+  const tRoadmap = await getTranslations('Roadmap');
   const tApp = await getTranslations('App');
   const appOpen = isAppOpen();
   const headlines = heroHeadlines(locale);
@@ -49,6 +51,13 @@ export default async function HomePage({
     {key: 'b', href: '/ai-report-summary'},
     {key: 'c', href: '/teleconsultation'}
   ];
+
+  const NEXT_PAGES = [
+    {key: 'a', href: '/how-it-works'},
+    {key: 'b', href: '/faq'},
+    {key: 'c', href: '/roadmap'},
+    {key: 'd', href: '/for-doctors'}
+  ] as const;
 
   return (
     <>
@@ -193,6 +202,123 @@ export default async function HomePage({
               ))}
             </ul>
           </div>
+        </Container>
+      </section>
+
+      {/*
+        What works now, and what is coming.
+        The phase descriptions are the roadmap page's own, read here rather than
+        written again, so the front page can never promise a phase something the
+        roadmap does not.
+      */}
+      <section className="border-t border-border py-20">
+        <Container>
+          <div data-reveal className="max-w-prose">
+            <h2 className="font-display text-display-sm font-semibold tracking-tight text-balance">
+              {t('phases.title')}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-fg-muted">{t('phases.body')}</p>
+          </div>
+
+          <ol
+            data-reveal-group
+            className="mt-10 divide-y divide-border border-y border-border"
+          >
+            {(['one', 'two', 'three'] as const).map((key, index) => (
+              <li
+                key={key}
+                className="flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-8"
+              >
+                <div className="flex items-baseline gap-3 sm:w-48 sm:shrink-0">
+                  <h3 className="font-display text-lg font-semibold tracking-tight">
+                    {tRoadmap(`phases.${key}.name`)}
+                  </h3>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${
+                      index === 0 ? 'bg-accent-100 text-accent-900' : 'bg-surface text-fg-muted'
+                    }`}
+                  >
+                    {index === 0 ? t('phases.nowLabel') : t('phases.comingLabel')}
+                  </span>
+                </div>
+                <p className="text-lg leading-relaxed text-fg-muted">
+                  {tRoadmap(`phases.${key}.body`)}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          <div data-reveal className="mt-8">
+            <Link href="/roadmap" className="font-semibold text-primary underline-offset-4 hover:underline">
+              {t('phases.link')}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/*
+        The four questions that decide whether someone keeps reading: two
+        practical, two about the limits of what this is. The other four are a
+        click away. The structured data for them stays on the FAQ page alone —
+        one set of questions should have one home as far as a search engine is
+        concerned.
+      */}
+      <section className="border-t border-border bg-surface py-20">
+        <Container>
+          <div data-reveal className="max-w-prose">
+            <h2 className="font-display text-display-sm font-semibold tracking-tight text-balance">
+              {t('faq.title')}
+            </h2>
+          </div>
+
+          <div data-reveal className="mt-8">
+            <Faq keys={['a', 'c', 'f', 'g']} />
+          </div>
+
+          <div data-reveal className="mt-8">
+            <Link href="/faq" className="font-semibold text-primary underline-offset-4 hover:underline">
+              {t('faq.link')}
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/*
+        Signposts to the pages this one could not otherwise reach: without them
+        About, the FAQ, the roadmap and the page for doctors are only in the
+        header and the footer. A list rather than a row of cards — four boxes
+        with an icon each would say less than four sentences do.
+      */}
+      <section className="border-t border-border py-20">
+        <Container>
+          <div data-reveal className="max-w-prose">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">
+              {t('next.title')}
+            </h2>
+          </div>
+
+          <ul
+            data-reveal-group
+            className="mt-8 grid border-b border-border sm:grid-cols-2 sm:gap-x-12"
+          >
+            {NEXT_PAGES.map(({key, href}) => (
+              <li key={key} className="relative border-t border-border py-5">
+                <h3 className="font-display text-lg font-semibold tracking-tight">
+                  <Link href={href} className="underline-offset-4 hover:underline">
+                    {/*
+                      Stretched over the whole row, so the description and the
+                      space beside it are part of the target rather than dead
+                      ground next to a short piece of text. The row is the
+                      positioned ancestor it stretches to.
+                    */}
+                    <span className="absolute inset-0" aria-hidden="true" />
+                    {t(`next.items.${key}.title`)}
+                  </Link>
+                </h3>
+                <p className="mt-1.5 text-fg-muted">{t(`next.items.${key}.body`)}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

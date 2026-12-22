@@ -26,6 +26,16 @@ import {DURATION, GSAP_EASE, REVEAL, prefersReducedMotion} from '@/lib/motion';
  *    is what "no animation delays reading" means in practice: a reader who
  *    arrives, or who scrolls fast while the chunk is still downloading, never
  *    watches text fade in — only content that was below the fold moves.
+ *
+ *    The same rule decides the two settings below it. A reveal starts the
+ *    instant an element's top edge crosses into the window, not a little way
+ *    up the screen, because anything later leaves a strip at the foot of the
+ *    window where words are on screen and still blank — and a reader who stops
+ *    scrolling there is left looking at it. And the members of a group all go
+ *    together rather than one after another, because a stagger is the same
+ *    fault in miniature: it holds the later ones blank while they are already
+ *    being looked at. Both cost the reveal a little of its charm, and both buy
+ *    the rule back.
  * 2. **With reduced motion nothing runs at all**, and because the page is
  *    rendered fully visible, that costs the reader nothing.
  */
@@ -59,11 +69,10 @@ export function RevealRoot() {
               y: 0,
               duration: DURATION.slow,
               ease: GSAP_EASE.out,
-              stagger: REVEAL.stagger,
               // Hands the element back exactly as it was authored once the
               // reveal is over, so nothing is left carrying a transform.
               clearProps: 'opacity,transform',
-              scrollTrigger: {trigger: batch.trigger, start: 'top 88%', once: true}
+              scrollTrigger: {trigger: batch.trigger, start: 'top bottom', once: true}
             }
           );
         }

@@ -123,6 +123,31 @@
       "b": "Phase 1 reads written reports only — not scanned images, photographs or DICOM scans.",
       "c": "A consultation gives you a written specialist opinion. It is not a prescription."
     },
+    "faq": {
+      "title": "Questions people ask first",
+      "link": "All questions and answers"
+    },
+    "next": {
+      "title": "Where to next",
+      "items": {
+        "a": {
+          "title": "How it works",
+          "body": "The three steps, from sending a report to speaking to a specialist."
+        },
+        "b": {
+          "title": "Questions and answers",
+          "body": "What it costs, which languages, and who can see your report."
+        },
+        "c": {
+          "title": "What is coming",
+          "body": "Phase 2 and Phase 3, and what is not built yet."
+        },
+        "d": {
+          "title": "For doctors and hospitals",
+          "body": "We are looking for specialists and NABH-accredited hospitals."
+        }
+      }
+    },
     "cta": {
       "heading": "Early access is opening soon",
       "body": "The web app is not open yet. If you would like to hear when it opens, or you are a doctor or hospital who wants to take part, get in touch.",
