@@ -114,31 +114,55 @@ export function toVector(lat: number, lon: number, radius = 1): [number, number,
 }
 
 /**
- * A rotation that turns the globe so the arc faces the viewer.
+ * A rotation that turns the globe so one city's arc faces the viewer.
  *
  * Without this the globe spins freely and the arc — the whole point of the
  * scene — drifts round the back, where it reads as a stray mark hanging off
  * the edge. The rotation maps the midpoint between the two places onto the
  * axis pointing at the camera, so whichever city is chosen, the connection is
  * the thing you are looking at.
+ */
+export function faceCameraMatrix(origin: Place): number[] {
+  return matrixFacing(meanDirection([origin, DESTINATION]));
+}
+
+/**
+ * The rotation used when every origin is shown at once.
+ *
+ * Facing India alone would push London and Nairobi to the rim, where an arc
+ * is edge-on and reads as a scratch. Facing the average of the destination and
+ * all the origins — with the destination counted twice, so it stays the
+ * subject — brings every arrival onto the near face at a readable angle.
+ */
+export function arrivalsMatrix(): number[] {
+  return matrixFacing(meanDirection([DESTINATION, DESTINATION, ...ORIGIN_CITIES]));
+}
+
+/** The average of several places as a direction from the centre of the globe. */
+function meanDirection(places: Place[]): [number, number, number] {
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (const place of places) {
+    const v = toVector(place.lat, place.lon, 1);
+    x += v[0];
+    y += v[1];
+    z += v[2];
+  }
+  const length = Math.hypot(x, y, z);
+  // Everything cancels out, which needs a direction rather than a crash.
+  if (length < 1e-6) return [0, 0, 1];
+  return [x / length, y / length, z / length];
+}
+
+/**
+ * A rotation that turns a direction on the globe towards the camera.
  *
  * Returned as a plain 3x3 matrix in row-major order so the 3D scene and the
  * static SVG can apply exactly the same transform and look like one object.
  */
-export function faceCameraMatrix(origin: Place): number[] {
-  const a = toVector(origin.lat, origin.lon, 1);
-  const b = toVector(DESTINATION.lat, DESTINATION.lon, 1);
-
-  let mid: [number, number, number] = [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-  let length = Math.hypot(...mid);
-  // The two places are antipodal: any midpoint will do, so pick one.
-  if (length < 1e-6) {
-    mid = [0, 0, 1];
-    length = 1;
-  }
-  const f: [number, number, number] = [mid[0] / length, mid[1] / length, mid[2] / length];
-
-  // World up, unless the midpoint is nearly at a pole, where it is useless.
+function matrixFacing(f: [number, number, number]): number[] {
+  // World up, unless the direction is nearly at a pole, where it is useless.
   const up: [number, number, number] = Math.abs(f[1]) > 0.98 ? [0, 0, 1] : [0, 1, 0];
 
   const cross = (

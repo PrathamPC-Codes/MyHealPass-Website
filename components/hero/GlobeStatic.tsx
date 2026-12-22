@@ -1,10 +1,12 @@
 import {
   DESTINATION,
+  ORIGIN_CITIES,
   applyMatrix,
-  faceCameraMatrix,
+  arrivalsMatrix,
   toVector,
   type Place
 } from '@/lib/cities';
+import {globeLayers, type Unit} from '@/lib/globePoints';
 
 /**
  * The still version of the hero scene, for every visitor who does not get the
@@ -20,7 +22,13 @@ import {
  */
 
 const RADIUS = 1;
-const POINT_COUNT = 900;
+/*
+ * Coarser than the 3D scene, and for a different reason: every one of these
+ * dots is characters of HTML on every visit, where the 3D ones are numbers in
+ * a buffer that never reaches most people.
+ */
+const LAND_STEP = 3.6;
+const SEA_STEP = 9;
 const VIEW = 220;
 /** Matches the resting tilt Globe3D drifts around. */
 const TILT_X = 0.06;
@@ -46,26 +54,48 @@ function project([x, y, z]: [number, number, number]) {
   return {x: VIEW / 2 + x * scale * perspective, y: VIEW / 2 - y * scale * perspective, z};
 }
 
-function spherePoints() {
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const out: {x: number; y: number; z: number}[] = [];
-  for (let i = 0; i < POINT_COUNT; i += 1) {
-    const y = 1 - (i / (POINT_COUNT - 1)) * 2;
-    const ring = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = golden * i;
-    // An even scatter is rotation-invariant, so only the tilt is applied.
-    out.push(
-      project(
-        tilt([Math.cos(theta) * ring * RADIUS, y * RADIUS, Math.sin(theta) * ring * RADIUS])
-      )
+/* The same world the 3D scene builds, turned the same way and flattened. */
+function dots(matrix: number[]) {
+  const {land, sea} = globeLayers(LAND_STEP, SEA_STEP);
+  const place = (points: Unit[]) =>
+    points.map((p) =>
+      project(tilt(applyMatrix(matrix, [p[0] * RADIUS, p[1] * RADIUS, p[2] * RADIUS])))
     );
-  }
-  return out;
+  return {land: place(land), sea: place(sea)};
 }
 
-function arcPath(origin: Place) {
-  // Same orientation as the 3D scene: the arc is turned to face the viewer.
-  const matrix = faceCameraMatrix(origin);
+/*
+ * The flattened map, worked out once. Nothing about it depends on which city
+ * the visitor is from, so redoing it when they pick another one — or when the
+ * page hydrates — would be a few thousand sums spent to draw the same dots.
+ */
+type Drawn = {
+  land: string;
+  sea: string;
+  arcs: {id: string; d: string; start: {x: number; y: number; z: number}; end: {x: number; y: number; z: number}}[];
+};
+
+let flattened: Drawn | null = null;
+
+function drawing(): Drawn {
+  if (flattened) return flattened;
+  const matrix = arrivalsMatrix();
+  const layers = dots(matrix);
+  // Front hemisphere only, so the globe reads as solid rather than see-through.
+  const toPath = (points: {x: number; y: number; z: number}[]) =>
+    points
+      .filter((p) => p.z > -0.05)
+      .map((p) => `M${p.x.toFixed(1)} ${p.y.toFixed(1)}h0`)
+      .join('');
+  flattened = {
+    land: toPath(layers.land),
+    sea: toPath(layers.sea),
+    arcs: ORIGIN_CITIES.map((city) => ({id: city.id, ...arcPath(city, matrix)}))
+  };
+  return flattened;
+}
+
+function arcPath(origin: Place, matrix: number[]) {
   const from = applyMatrix(matrix, toVector(origin.lat, origin.lon, RADIUS));
   const to = applyMatrix(matrix, toVector(DESTINATION.lat, DESTINATION.lon, RADIUS));
 
@@ -105,14 +135,12 @@ function arcPath(origin: Place) {
 }
 
 export function GlobeStatic({origin, className}: {origin: Place; className?: string}) {
-  const points = spherePoints();
-  const arc = arcPath(origin);
-
-  // Front hemisphere only, so the globe reads as solid rather than see-through.
-  const front = points
-    .filter((p) => p.z > -0.05)
-    .map((p) => `M${p.x.toFixed(1)} ${p.y.toFixed(1)}h0`)
-    .join('');
+  /*
+   * One angle, showing every arrival, exactly as the 3D scene does. The still
+   * version has no animation to carry the eye, so all six threads are drawn at
+   * once; the chosen one is simply brighter.
+   */
+  const {land, sea, arcs} = drawing();
 
   return (
     <svg
@@ -122,28 +150,46 @@ export function GlobeStatic({origin, className}: {origin: Place; className?: str
       focusable="false"
       className={className}
     >
+      {/* Open water first, quiet, so the land reads on top of it. */}
       <path
-        d={front}
+        d={sea}
         className="text-border-strong"
         stroke="currentColor"
-        strokeWidth={1.9}
+        strokeWidth={1.3}
         strokeLinecap="round"
-        opacity={0.8}
+        opacity={0.3}
       />
       <path
-        d={arc.d}
-        className="text-primary"
+        d={land}
+        className="text-border-strong"
         stroke="currentColor"
-        strokeWidth={2}
+        strokeWidth={2.1}
         strokeLinecap="round"
-        strokeLinejoin="round"
+        opacity={0.95}
       />
-      {/* A marker on the far side of the globe stays hidden, like the line. */}
-      {arc.start.z >= -0.02 && (
-        <circle cx={arc.start.x} cy={arc.start.y} r={3.2} className="fill-primary" />
-      )}
-      {arc.end.z >= -0.02 && (
-        <circle cx={arc.end.x} cy={arc.end.y} r={3.8} className="fill-accent" />
+
+      {arcs.map((arc) => {
+        const chosen = arc.id === origin.id;
+        return (
+          <g key={arc.id} opacity={chosen ? 1 : 0.45}>
+            <path
+              d={arc.d}
+              className="text-primary"
+              stroke="currentColor"
+              strokeWidth={chosen ? 2 : 1.5}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* A marker on the far side of the globe stays hidden, like the line. */}
+            {arc.start.z >= -0.02 && (
+              <circle cx={arc.start.x} cy={arc.start.y} r={chosen ? 3.2 : 2.4} className="fill-primary" />
+            )}
+          </g>
+        );
+      })}
+
+      {arcs[0].end.z >= -0.02 && (
+        <circle cx={arcs[0].end.x} cy={arcs[0].end.y} r={3.8} className="fill-accent" />
       )}
     </svg>
   );
