@@ -36,6 +36,10 @@ const pairs = [
   // well as on the page, because that is where it actually sits.
   ['accent text on page (light)',     C.accent['700'],  C.paper.page],
   ['accent text on surface (light)',  C.accent['700'],  C.paper.tint],
+  // paper.strong is what a row turns while it is pressed, and what a nav item
+  // turns on hover, so text sits on it in a real state of the page.
+  ['body text on pressed row (light)',  C.neutral['900'], C.paper.strong],
+  ['muted text on pressed row (light)', C.neutral['600'], C.paper.strong],
   ['white on primary button',        C.neutral['0'],   C.brand['600']],
   ['white on accent button',         C.neutral['0'],   C.accent['700']],
   ['brand-700 on brand-50 chip',     C.brand['700'],   C.brand['50']],

@@ -302,7 +302,20 @@ export default async function HomePage({
             className="mt-8 grid border-b border-border sm:grid-cols-2 sm:gap-x-12"
           >
             {NEXT_PAGES.map(({key, href}) => (
-              <li key={key} className="relative border-t border-border py-5">
+              <li
+                key={key}
+                /*
+                   The whole row is the target, not just the title, so the
+                   whole row has to answer a thumb.
+                   A background step rather than the buttons' 1px settle: a
+                   single pixel is invisible across a row this wide, and on a
+                   phone there is no hover to precede it, so the press is the
+                   only signal a thumb ever gets. It has to be one that can be
+                   seen. No scale and no shadow, which would dress a row of
+                   text up as a button.
+                */
+                className="relative border-t border-border px-3 py-5 transition-colors duration-[var(--duration-fast)] hover:bg-surface active:bg-surface-strong sm:-mx-3"
+              >
                 <h3 className="font-display text-lg font-semibold tracking-tight">
                   <Link href={href} className="underline-offset-4 hover:underline">
                     {/*

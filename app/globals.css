@@ -327,6 +327,23 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+
+    /*
+     * ::details-content is not reached by the rule above. The universal
+     * selector matches elements, and ::before and ::after are named there one
+     * by one precisely because they are not elements — so the accordion above
+     * kept sliding open for a visitor who had asked for less movement.
+     *
+     * It is a rule of its own rather than a fourth line in that list because a
+     * selector list is all-or-nothing: in a browser that cannot parse
+     * ::details-content, adding it there would throw away the entire rule and
+     * with it every bit of motion suppression on the page. Here, the worst
+     * case is that this one rule is ignored by a browser whose accordion does
+     * not animate in the first place.
+     */
+    *::details-content {
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
