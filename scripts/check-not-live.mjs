@@ -13,7 +13,27 @@
  */
 import {readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {standingIn} from '../lib/placeholders.ts';
+
+/*
+ * Values that are standing in for something real.
+ *
+ * The company name is the one that matters. "LLP" is not a word, it is a legal
+ * designation naming an entity on the register at the Ministry of Corporate
+ * Affairs, so writing it on a live page asserts that the entity exists. While
+ * the site is noindex and says early access is not open, nobody can rely on it
+ * and no harm is done — which is exactly why it is easy to forget, and why the
+ * danger is the day the site goes live with it still there.
+ */
+const standingIn = [
+  // A working name while registration has not happened. See docs/OPEN_QUESTIONS.md.
+  'PP Healthcare Solutions LLP',
+  // The bracket conventions used elsewhere for a fact that is not settled.
+  '[To be confirmed',
+  '[FILL IN',
+  '[पुष्टि होनी बाकी',
+  '[निश्चित व्हायचे आहे'
+];
+
 
 const OUT = 'out';
 const live = process.env.NEXT_PUBLIC_SITE_INDEXABLE === 'true';

@@ -71,7 +71,8 @@ const SHARED = new Map([
   ['Footer.copyright', 'a brand name and a year'],
   ['Home.hero.headingCycle.en', 'the cycling headline: every catalogue holds all three languages'],
   ['Home.hero.headingCycle.hi', 'the cycling headline: every catalogue holds all three languages'],
-  ['Home.hero.headingCycle.mr', 'the cycling headline: every catalogue holds all three languages']
+  ['Home.hero.headingCycle.mr', 'the cycling headline: every catalogue holds all three languages'],
+  ['About.company', 'a registered company name, which is written the same way in every language']
 ]);
 
 const base = values(reference);
