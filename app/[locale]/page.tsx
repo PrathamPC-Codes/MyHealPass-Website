@@ -138,7 +138,7 @@ export default async function HomePage({
                 </p>
                 <Link
                   href={item.href}
-                  className="mt-4 inline-block font-semibold text-primary underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:decoration-primary"
+                  className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:decoration-primary"
                 >
                   {t(`can.items.${item.key}.link`)}
                 </Link>
